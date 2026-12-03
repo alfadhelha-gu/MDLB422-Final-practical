@@ -1,0 +1,1906 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1.0">
+  <title>MDLB 422 Final Practical Examination — MACHS Clinical Immunology & Serology</title>
+  <script src="https://cdn.tailwindcss.com"></script>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.4.0/css/all.min.css">
+  <style>
+    :root { --royal: #1d4ed8; --ruby: #be123c; }
+    html, body {
+      margin: 0; padding: 0; width: 100%; height: 100%;
+      background-color: #f1f5f9; color: #0f172a;
+      font-family: -apple-system, BlinkMacSystemFont, "Inter", "Segoe UI", Roboto, sans-serif;
+      -webkit-font-smoothing: antialiased; user-select: none;
+    }
+    ::-webkit-scrollbar { width: 6px; height: 6px; }
+    ::-webkit-scrollbar-thumb { background: #cbd5e1; border-radius: 99px; }
+
+    .glass-bar {
+      background: rgba(255,255,255,0.92);
+      backdrop-filter: blur(16px); -webkit-backdrop-filter: blur(16px);
+      border-bottom: 1px solid rgba(15,23,42,0.08);
+    }
+    .panel-card {
+      background: #ffffff; border: 1px solid #e2e8f0; border-radius: 16px;
+      box-shadow: 0 4px 18px rgba(15,23,42,0.04);
+    }
+    .bench-surface {
+      background: radial-gradient(circle at 50% 0%, #f8fafc 0%, #e2e8f0 100%);
+      border: 1.5px solid #cbd5e1; border-radius: 18px;
+      box-shadow: inset 0 2px 10px rgba(255,255,255,0.85), 0 8px 22px rgba(15,23,42,0.06);
+    }
+    .dark-bench {
+      background: radial-gradient(circle at 50% 15%, #1e293b 0%, #090d16 100%);
+      border: 1.5px solid #334155; border-radius: 18px; color: #f8fafc;
+    }
+    .tool-btn { cursor: pointer; transition: all 0.15s ease; }
+    .tool-btn:hover:not(:disabled) { transform: translateY(-1.5px); box-shadow: 0 5px 12px rgba(15,23,42,0.10); }
+    .tool-btn:disabled { opacity: 0.45; cursor: not-allowed; }
+    .tool-btn.equipped {
+      border-color: #1d4ed8 !important; background-color: #eff6ff !important;
+      box-shadow: 0 0 0 3px rgba(29,78,216,0.22), 0 5px 14px rgba(29,78,216,0.16);
+    }
+
+    /* Bench 1: HEp-2 Teflon Slide */
+    .teflon-slide {
+      background: linear-gradient(135deg, #1e293b 0%, #0f172a 75%, #334155 100%);
+      border: 3px solid #94a3b8; border-radius: 12px;
+      box-shadow: 0 14px 30px rgba(15,23,42,0.34); position: relative;
+    }
+    .slide-well {
+      width: 72px; height: 72px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, rgba(255,255,255,0.16) 0%, rgba(15,23,42,0.90) 85%);
+      border: 3px solid #cbd5e1; position: relative; cursor: pointer; overflow: hidden;
+      transition: transform 0.15s, border-color 0.15s;
+    }
+    .slide-well:hover { border-color: #38bdf8; transform: scale(1.06); }
+    .coverslip-overlay {
+      position: absolute; inset: 8px 10px 8px 88px;
+      background: linear-gradient(125deg, rgba(255,255,255,0.22) 0%, rgba(186,230,253,0.15) 50%, rgba(255,255,255,0.30) 100%);
+      border: 1.5px solid rgba(255,255,255,0.8); border-radius: 6px; pointer-events: none;
+      opacity: 0; transform: scaleX(0.2); transform-origin: left center;
+      transition: all 0.45s cubic-bezier(0.34, 1.56, 0.64, 1);
+    }
+    .coverslip-overlay.mounted { opacity: 1; transform: scaleX(1); }
+
+    /* Bench 2: Molded POCT Lateral Flow Cassettes */
+    .poct-cassette {
+      background: linear-gradient(145deg, #ffffff 0%, #f8fafc 60%, #e2e8f0 100%);
+      border: 2px solid #94a3b8; border-radius: 16px;
+      box-shadow: 0 8px 18px rgba(15,23,42,0.10), inset 0 2px 3px rgba(255,255,255,0.95);
+      transition: all 0.16s;
+    }
+    .poct-cassette:hover { border-color: #1d4ed8; }
+    .poct-window {
+      background: #fffafa; border: 2px solid #94a3b8; border-radius: 6px;
+      box-shadow: inset 0 2px 5px rgba(15,23,42,0.22); position: relative; overflow: hidden;
+    }
+    .poct-well {
+      width: 38px; height: 38px; border-radius: 50%;
+      background: radial-gradient(circle at 35% 35%, #f1f5f9 0%, #cbd5e1 80%);
+      border: 2.5px solid #64748b; box-shadow: inset 0 3px 5px rgba(15,23,42,0.32);
+      cursor: pointer; display: flex; align-items: center; justify-content: center;
+      transition: transform 0.14s, border-color 0.14s;
+    }
+    .poct-well:hover { border-color: #be123c; transform: scale(1.08); }
+
+    /* SOP Hover Popover */
+    .sop-hover-wrap { position: relative; }
+    .sop-hover-card { display: none; position: absolute; right: 0; top: 100%; margin-top: 8px; width: 340px; z-index: 80; }
+    .sop-hover-wrap:hover .sop-hover-card { display: block; }
+
+    #cursor-pill { position: fixed; pointer-events: none; z-index: 999; transform: translate(14px, 14px); }
+
+    /* Official Printable A4 PDF Report */
+    @media print {
+      @page { size: A4 portrait; margin: 12mm; }
+      html, body {
+        background: #ffffff !important; color: #0f172a !important;
+        height: auto !important; width: 100% !important; overflow: visible !important;
+        -webkit-print-color-adjust: exact !important; print-color-adjust: exact !important;
+      }
+      #app-shell, #sop-modal, #confirm-modal, #busy-modal, #toast-container, #cursor-pill { display: none !important; }
+      #print-report { display: block !important; width: 100% !important; }
+      .print-page-break { break-before: page; page-break-before: always; }
+      .print-avoid-break { break-inside: avoid; page-break-inside: avoid; }
+    }
+  </style>
+</head>
+<body class="flex flex-col h-screen overflow-hidden">
+
+  <!-- FLOATING CURSOR PILL & TOASTS -->
+  <div id="cursor-pill" class="hidden px-2.5 py-1 rounded-full bg-slate-900/95 text-white text-[11px] font-bold shadow-xl border border-blue-400/60 flex items-center gap-1.5">
+    <span class="w-2 h-2 rounded-full bg-blue-400"></span>
+    <span id="cursor-pill-text">Tool</span>
+  </div>
+  <div id="toast-container" class="fixed bottom-4 right-4 z-[950] flex flex-col gap-2 pointer-events-none"></div>
+
+  <!-- BUSY / INCUBATION MODAL -->
+  <div id="busy-modal" class="fixed inset-0 bg-slate-950/75 z-[900] hidden items-center justify-center backdrop-blur-sm">
+    <div class="bg-slate-900 border border-slate-700 rounded-2xl px-8 py-7 flex flex-col items-center shadow-2xl max-w-sm w-full mx-4 text-center">
+      <div class="w-12 h-12 rounded-full border-4 border-slate-700 border-t-blue-400 animate-spin mb-4"></div>
+      <h3 id="busy-title" class="text-sm font-extrabold text-white tracking-wide">PROCESSING</h3>
+      <p id="busy-sub" class="text-xs text-slate-300 mt-1">Running instrument cycle...</p>
+    </div>
+  </div>
+
+  <!-- NEUTRAL CONFIRMATION MODAL -->
+  <div id="confirm-modal" class="fixed inset-0 bg-slate-950/70 z-[910] hidden items-center justify-center backdrop-blur-sm p-4">
+    <div class="bg-white rounded-2xl max-w-md w-full shadow-2xl border border-slate-200 overflow-hidden">
+      <div class="px-5 py-3.5 bg-slate-900 text-white flex items-center justify-between">
+        <h3 id="confirm-title" class="text-sm font-extrabold">Confirm Action</h3>
+        <button onclick="closeConfirmModal()" class="text-slate-400 hover:text-white"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div id="confirm-body" class="p-5 text-xs text-slate-600 leading-relaxed"></div>
+      <div class="px-5 py-3 bg-slate-50 border-t border-slate-200 flex justify-end gap-2">
+        <button onclick="closeConfirmModal()" class="px-4 py-2 rounded-xl bg-white border border-slate-300 text-slate-700 font-bold text-xs hover:bg-slate-100">Cancel</button>
+        <button id="confirm-ok-btn" class="px-4 py-2 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-bold text-xs shadow">Confirm</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- CONTROLLED HOSPITAL SOP DOCUMENT MODAL -->
+  <div id="sop-modal" class="fixed inset-0 bg-slate-950/80 z-[920] hidden items-center justify-center backdrop-blur-md p-4">
+    <div class="bg-white rounded-2xl max-w-3xl w-full max-h-[88vh] shadow-2xl border border-slate-300 flex flex-col overflow-hidden">
+      <div class="bg-slate-900 px-6 py-4 text-white flex items-center justify-between shrink-0 border-b-4 border-blue-600">
+        <div class="flex items-center gap-3">
+          <div class="w-9 h-9 rounded-xl bg-blue-700 flex items-center justify-center text-white"><i class="fa-solid fa-file-medical"></i></div>
+          <div>
+            <div id="sop-doc-code" class="text-[10px] font-mono uppercase tracking-widest text-blue-300">MACHS • CLINICAL IMMUNOLOGY SOP</div>
+            <h3 id="sop-doc-title" class="text-base font-black">Standard Operating Procedure</h3>
+          </div>
+        </div>
+        <button onclick="closeSOPModal()" class="w-8 h-8 rounded-lg bg-slate-800 hover:bg-slate-700 text-slate-300 hover:text-white flex items-center justify-center"><i class="fa-solid fa-xmark"></i></button>
+      </div>
+      <div id="sop-doc-body" class="p-6 overflow-y-auto text-xs text-slate-700 space-y-4 leading-relaxed bg-white select-text"></div>
+      <div class="px-6 py-3 bg-slate-100 border-t border-slate-200 flex items-center justify-between shrink-0 text-[11px] text-slate-500">
+        <span><i class="fa-solid fa-shield-halved text-blue-700 mr-1"></i>MACHS Medical Laboratory Sciences — Controlled SOP Manual (Fall 2026–27)</span>
+        <button onclick="closeSOPModal()" class="px-5 py-1.5 rounded-xl bg-slate-900 hover:bg-slate-800 text-white font-bold text-xs">Close SOP</button>
+      </div>
+    </div>
+  </div>
+
+  <!-- ================= MAIN APPLICATION SHELL ================= -->
+  <div id="app-shell" class="flex flex-col h-full w-full overflow-hidden">
+
+    <!-- PERSISTENT HEADER -->
+    <header class="glass-bar h-14 px-5 flex items-center justify-between shrink-0 z-30">
+      <div class="flex items-center gap-3">
+        <div class="w-9 h-9 rounded-xl bg-gradient-to-br from-blue-700 to-blue-900 flex items-center justify-center text-white shadow-sm">
+          <i class="fa-solid fa-microscope"></i>
+        </div>
+        <div>
+          <div class="flex items-center gap-2">
+            <h1 class="text-sm font-black text-slate-900 tracking-tight">MDLB 422 Final Practical Examination</h1>
+            <span class="px-2 py-0.5 rounded bg-blue-50 text-blue-800 border border-blue-200 font-mono text-[10px] font-bold">MACHS</span>
+            <span class="hidden md:inline-block px-2 py-0.5 rounded bg-rose-50 text-rose-800 border border-rose-200 font-mono text-[10px] font-bold">10 PTS (5+5)</span>
+          </div>
+          <p class="text-[10.5px] text-slate-500 font-medium leading-none mt-0.5">Clinical Rotation in Immunology & Serology • Dr. Hassan Al Fadhel, PhD</p>
+        </div>
+      </div>
+
+      <!-- Exam Navigation Pills -->
+      <div id="header-exam-nav" class="hidden items-center gap-2">
+        <button id="pill-st-0" onclick="openExamStation(0)" class="px-3.5 py-1.5 rounded-full text-xs font-bold border transition flex items-center gap-1.5"></button>
+        <i class="fa-solid fa-chevron-right text-slate-300 text-[10px]"></i>
+        <button id="pill-st-1" onclick="openExamStation(1)" class="px-3.5 py-1.5 rounded-full text-xs font-bold border transition flex items-center gap-1.5"></button>
+        <i class="fa-solid fa-chevron-right text-slate-300 text-[10px]"></i>
+        <button id="pill-report" onclick="showFinalSummaryView()" class="px-3.5 py-1.5 rounded-full text-xs font-bold border border-slate-200 bg-slate-100 text-slate-400 transition flex items-center gap-1.5" disabled>
+          <i class="fa-solid fa-file-pdf"></i> PDF Dossier
+        </button>
+      </div>
+
+      <div class="flex items-center gap-2.5">
+        <div id="header-timer-box" class="hidden items-center gap-1.5 px-3 py-1 rounded-xl bg-slate-900 text-white font-mono text-xs font-bold">
+          <i class="fa-regular fa-clock text-blue-400"></i>
+          <span id="header-elapsed">00:00</span>
+        </div>
+        <div id="header-student-pill" class="hidden md:flex items-center gap-2 px-3 py-1 rounded-xl bg-slate-100 border border-slate-200 text-xs font-bold text-slate-700">
+          <i class="fa-solid fa-id-badge text-blue-700"></i>
+          <span id="header-student-text">Not Signed In</span>
+        </div>
+      </div>
+    </header>
+
+    <!-- ================= VIEW 1: CANDIDATE CREDENTIALS ================= -->
+    <section id="view-login" class="flex-1 overflow-y-auto p-6 flex items-center justify-center">
+      <div class="max-w-2xl w-full bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden">
+        <div class="bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 p-7 text-white border-b-4 border-rose-700">
+          <div class="flex items-center gap-2 text-[10px] font-mono uppercase tracking-widest text-blue-300">
+            <span>Mohammad Al-Mana College for Medical Sciences</span>
+            <span>•</span>
+            <span>Level 8 • Week 15 Lab Practice (10%)</span>
+          </div>
+          <h2 class="text-2xl font-black tracking-tight mt-1">MDLB 422: Clinical Immunology & Serology</h2>
+          <p class="text-xs text-slate-300 mt-1">Final Practical Simulation Examination — Course Director: <strong class="text-white">Dr. Hassan Al Fadhel, PhD</strong></p>
+        </div>
+
+        <div class="p-7 space-y-5">
+          <div class="grid grid-cols-1 md:grid-cols-2 gap-3">
+            <div class="p-3.5 rounded-2xl bg-blue-50/70 border border-blue-200 text-xs">
+              <div class="flex items-center justify-between font-mono text-[10px] font-bold text-blue-800 mb-1">
+                <span>BENCH 1 • 5 POINTS</span><span>~5–7 MIN</span>
+              </div>
+              <div class="font-black text-slate-900">HEp-2 Indirect Immunofluorescence (ANA)</div>
+              <p class="text-[11px] text-slate-600 mt-1">Stain a 4-well HEp-2 slide (Controls + 2 Unknowns), mount the coverslip, and identify nuclear patterns under the fluorescence microscope.</p>
+            </div>
+            <div class="p-3.5 rounded-2xl bg-rose-50/60 border border-rose-200 text-xs">
+              <div class="flex items-center justify-between font-mono text-[10px] font-bold text-rose-800 mb-1">
+                <span>BENCH 2 • 5 POINTS</span><span>~5–7 MIN</span>
+              </div>
+              <div class="font-black text-slate-900">Rapid POCT Membrane Cassette Panel</div>
+              <p class="text-[11px] text-slate-600 mt-1">Run 4 clinical lateral flow cassettes (hCG, cTnI, HBsAg, Strep A), resolve a High-Dose Hook Effect via 1:10 dilution, and classify all 4 results.</p>
+            </div>
+          </div>
+
+          <div class="bg-slate-50 border border-slate-200 rounded-2xl p-4 text-xs text-slate-700 space-y-1">
+            <div class="font-extrabold text-slate-900 uppercase tracking-wider text-[10.5px]"><i class="fa-solid fa-circle-info text-blue-700 mr-1.5"></i>Examination Rules</div>
+            <ul class="list-disc pl-4 space-y-1 text-[11.5px]">
+              <li>Unique <strong>randomized unknown specimens</strong> are assigned when you begin.</li>
+              <li>Guided hints, quizzes, and live grading are off. Open the <strong>Lab SOP Manual</strong> anytime for complete step-by-step procedures and interpretation keys, and use <strong>Reset Bench</strong> if you need to restart a bench.</li>
+              <li>When finished, save your <strong>PDF Practical Dossier</strong> and upload it to the LMS for grading.</li>
+            </ul>
+          </div>
+
+          <div class="grid grid-cols-1 md:grid-cols-3 gap-3.5">
+            <div>
+              <label class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-700 mb-1">Full Name *</label>
+              <input id="inp-name" type="text" placeholder="e.g. Sarah Al-Qahtani" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-bold text-slate-900 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100">
+            </div>
+            <div>
+              <label class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-700 mb-1">MACHS Student ID *</label>
+              <input id="inp-id" type="text" placeholder="e.g. 202301458" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 font-mono text-xs font-bold text-slate-900 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100">
+            </div>
+            <div>
+              <label class="block text-[10px] font-extrabold uppercase tracking-wider text-slate-700 mb-1">Section / Group *</label>
+              <input id="inp-section" type="text" placeholder="e.g. Group A" class="w-full px-3.5 py-2.5 rounded-xl border border-slate-300 text-xs font-bold text-slate-900 focus:outline-none focus:border-blue-600 focus:ring-2 focus:ring-blue-100">
+            </div>
+          </div>
+
+          <label class="flex items-start gap-2.5 p-3 rounded-xl bg-slate-50 border border-slate-200 cursor-pointer text-xs text-slate-700">
+            <input id="inp-pledge" type="checkbox" class="mt-0.5 w-4 h-4 accent-blue-700">
+            <span>I confirm that I am completing this MDLB 422 Final Practical Examination independently in accordance with MACHS academic integrity and laboratory confidentiality policies (CLO 3.1).</span>
+          </label>
+
+          <div class="flex justify-end">
+            <button onclick="startPracticalExam()" class="px-7 py-3 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-extrabold text-xs shadow-lg transition flex items-center gap-2">
+              Begin Final Practical Exam <i class="fa-solid fa-play"></i>
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+    <!-- ================= VIEW 2: ACTIVE EXAM WORKSPACE ================= -->
+    <section id="view-workspace" class="hidden flex-1 flex-col min-h-0 overflow-hidden">
+      <!-- Station Sub-Toolbar -->
+      <div class="bg-white border-b border-slate-200 px-5 py-2.5 flex flex-wrap items-center justify-between gap-3 shrink-0 z-20">
+        <div class="flex items-center gap-3">
+          <span id="ws-station-badge" class="px-2.5 py-1 rounded-lg bg-blue-700 text-white font-mono text-[10px] font-black uppercase">Bench 1 of 2</span>
+          <div>
+            <h2 id="ws-station-title" class="text-sm font-black text-slate-900 leading-tight">Bench Title</h2>
+            <div class="flex items-center gap-2 text-[10.5px] text-slate-500 font-mono">
+              <span id="ws-accession">Accession: --</span>
+              <span>•</span>
+              <span id="ws-clos">CLOs: --</span>
+            </div>
+          </div>
+        </div>
+
+        <!-- View Toggle (Bench 1 Wet Bench vs Scope) -->
+        <div id="ws-subview-tabs" class="hidden items-center bg-slate-100 p-1 rounded-xl border border-slate-200 text-xs font-bold">
+          <button id="subtab-bench" onclick="switchWorkspaceSubView('bench')" class="px-3.5 py-1 rounded-lg bg-white text-slate-900 shadow-sm"><i class="fa-solid fa-flask mr-1.5 text-blue-700"></i>Wet Bench</button>
+          <button id="subtab-inst" onclick="switchWorkspaceSubView('instrument')" class="px-3.5 py-1 rounded-lg text-slate-600 hover:text-slate-900"><i class="fa-solid fa-microscope mr-1.5 text-rose-600"></i>Epifluorescence Scope</button>
+        </div>
+
+        <div class="flex items-center gap-2">
+          <!-- SOP Button with Hover Quick-Preview -->
+          <div class="sop-hover-wrap">
+            <button onclick="openActiveSOP()" class="px-3.5 py-1.5 rounded-xl bg-blue-50 hover:bg-blue-100 text-blue-800 border border-blue-200 font-bold text-xs flex items-center gap-1.5 transition">
+              <i class="fa-solid fa-file-lines"></i> Lab SOP Manual
+            </button>
+            <div class="sop-hover-card bg-white rounded-2xl shadow-2xl border border-slate-300 p-4 text-left pointer-events-none">
+              <div id="sop-hover-code" class="text-[9.5px] font-mono font-bold uppercase text-blue-700 mb-1">Controlled SOP</div>
+              <div id="sop-hover-title" class="text-xs font-black text-slate-900 mb-1.5">SOP Quick Summary</div>
+              <p id="sop-hover-summary" class="text-[11px] text-slate-600 leading-snug"></p>
+              <div class="mt-2 pt-2 border-t border-slate-100 text-[10px] font-bold text-blue-700"><i class="fa-solid fa-hand-pointer mr-1"></i>Click to open full SOP & visual reference key</div>
+            </div>
+          </div>
+
+          <button id="ws-reset-btn" onclick="promptResetBench()" class="px-3.5 py-1.5 rounded-xl bg-white hover:bg-rose-50 text-slate-700 hover:text-rose-700 border border-slate-300 hover:border-rose-300 font-bold text-xs flex items-center gap-1.5 transition">
+            <i class="fa-solid fa-rotate-left"></i> Reset Bench
+          </button>
+        </div>
+      </div>
+
+      <!-- Split Workspace: Interactive Stage + Right Requisition & Interpretation Sidebar -->
+      <div class="flex-1 grid grid-cols-12 gap-4 p-4 min-h-0 overflow-hidden">
+        <div id="ws-stage-container" class="col-span-12 lg:col-span-8 xl:col-span-9 flex flex-col min-h-0 overflow-y-auto pr-1"></div>
+
+        <aside class="col-span-12 lg:col-span-4 xl:col-span-3 flex flex-col gap-3 min-h-0 overflow-y-auto">
+          <!-- Clinical Requisition -->
+          <div class="panel-card p-3.5 shrink-0 border-l-4 border-l-blue-700">
+            <div class="flex items-center justify-between mb-1">
+              <span class="text-[10px] font-extrabold uppercase tracking-wider text-blue-800"><i class="fa-solid fa-notes-medical mr-1"></i>Specimen Requisition</span>
+              <span id="side-accession" class="font-mono text-[10px] font-bold bg-slate-100 text-slate-700 px-2 py-0.5 rounded">--</span>
+            </div>
+            <p id="side-vignette" class="text-[11.5px] text-slate-700 leading-relaxed"></p>
+          </div>
+
+          <!-- Active Hand Telemetry -->
+          <div class="bg-slate-900 text-white rounded-2xl p-3 flex items-center justify-between gap-2 shrink-0 border border-slate-700">
+            <div class="flex items-center gap-2.5 overflow-hidden">
+              <div id="hand-dot" class="w-2.5 h-2.5 rounded-full bg-slate-500 shrink-0"></div>
+              <div class="overflow-hidden">
+                <div class="text-[9px] uppercase tracking-wider text-slate-400 font-bold">Active Hand [Esc]</div>
+                <div id="hand-label" class="text-xs font-mono font-bold text-blue-300 truncate">Hands Free</div>
+              </div>
+            </div>
+            <button id="btn-holster" onclick="holsterActiveTool()" class="hidden px-2.5 py-1 rounded-lg bg-slate-800 hover:bg-rose-600 text-[10px] font-bold text-slate-200 border border-slate-600 transition shrink-0">Put Down</button>
+          </div>
+
+          <!-- Interpretation & Final Submission -->
+          <div class="panel-card p-3.5 flex-1 flex flex-col justify-between gap-3">
+            <div class="space-y-2.5">
+              <div class="flex items-center justify-between border-b border-slate-100 pb-1.5">
+                <span class="text-xs font-black uppercase tracking-wider text-slate-900"><i class="fa-solid fa-clipboard-check text-rose-700 mr-1.5"></i>Result Interpretation</span>
+                <span id="side-submit-status" class="text-[9.5px] font-mono font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-600">In Progress</span>
+              </div>
+              <div id="interpretation-fields" class="space-y-2 text-xs"></div>
+              <div>
+                <label class="block text-[10px] font-extrabold uppercase text-slate-600 mb-1">Technologist Notes (Optional)</label>
+                <textarea id="inp-tech-notes" rows="2" placeholder="Optional technical observations..." class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 text-xs text-slate-800 focus:outline-none focus:border-blue-600 resize-none"></textarea>
+              </div>
+            </div>
+
+            <div class="pt-2 border-t border-slate-100">
+              <button id="btn-submit-station" onclick="promptSubmitStation()" class="w-full py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-extrabold text-xs shadow-md transition flex items-center justify-center gap-2">
+                <i class="fa-solid fa-lock"></i> Finalize & Submit Bench
+              </button>
+            </div>
+          </div>
+        </aside>
+      </div>
+    </section>
+
+    <!-- ================= VIEW 3: COMPLETION & PDF EXPORT ================= -->
+    <section id="view-complete" class="hidden flex-1 overflow-y-auto p-6 flex items-center justify-center">
+      <div class="max-w-2xl w-full bg-white rounded-3xl shadow-xl border border-slate-200 overflow-hidden">
+        <div class="bg-gradient-to-r from-slate-900 via-blue-950 to-slate-900 p-7 text-white text-center border-b-4 border-blue-600">
+          <div class="w-14 h-14 rounded-2xl bg-blue-600/20 border border-blue-400/40 flex items-center justify-center mx-auto mb-3 text-blue-300">
+            <i class="fa-solid fa-file-shield text-2xl"></i>
+          </div>
+          <h2 class="text-2xl font-black">Practical Examination Completed</h2>
+          <p class="text-xs text-slate-300 mt-1">Both benches (10 points total) have been recorded and locked in the clinical LIMS log.</p>
+        </div>
+
+        <div class="p-7 space-y-5">
+          <div id="complete-summary-cards" class="grid grid-cols-1 md:grid-cols-2 gap-3"></div>
+
+          <div class="p-4 rounded-2xl bg-slate-50 border border-slate-200 text-xs text-slate-600 leading-relaxed">
+            <strong class="text-slate-900 block mb-1"><i class="fa-solid fa-upload text-blue-700 mr-1.5"></i>Save as PDF & Upload to LMS</strong>
+            Click <strong>Generate & Print PDF Dossier</strong> below. In the print dialog, choose <strong>Save as PDF</strong> (A4 Portrait, <em>Background graphics</em> enabled) and upload the file to the MDLB 422 Final Practical portal for grading by <strong>Dr. Hassan Al Fadhel</strong>.
+          </div>
+
+          <div class="flex flex-wrap items-center justify-between gap-3 pt-1">
+            <div id="complete-session-id" class="text-[11px] font-mono text-slate-500">Session: --</div>
+            <button onclick="generateFinalPDFReport()" class="px-7 py-3 rounded-xl bg-rose-700 hover:bg-rose-800 text-white font-extrabold text-xs shadow-lg transition flex items-center gap-2">
+              <i class="fa-solid fa-print"></i> Generate & Print PDF Dossier
+            </button>
+          </div>
+        </div>
+      </div>
+    </section>
+
+  </div>
+
+  <!-- ================= PRINTABLE OFFICIAL UNSCORED LIMS DOSSIER ================= -->
+  <div id="print-report" class="hidden font-sans text-slate-900 text-xs"></div>
+
+  <!-- ================= APPLICATION ENGINE ================= -->
+  <script>
+  'use strict';
+
+  /* ==========================================================================
+     1. UTILITIES: CRYPTO RANDOMIZATION, OBFUSCATED KEY, AUDIO, MODALS
+     ========================================================================== */
+  function randInt(min, max) {
+    const a = new Uint32Array(1);
+    window.crypto.getRandomValues(a);
+    return min + (a[0] % (max - min + 1));
+  }
+  function randChoice(arr) { return arr[randInt(0, arr.length - 1)]; }
+  function makeAccession(prefix) { return `${prefix}-${randInt(1000, 9999)}`; }
+  function nowTimeStr() { return new Date().toLocaleTimeString('en-GB', { hour12: false }); }
+
+  function encodeInstructorKey(payloadObj) {
+    const raw = JSON.stringify(payloadObj);
+    const secret = 'MDLB422';
+    let xored = '';
+    for (let i = 0; i < raw.length; i++) {
+      xored += String.fromCharCode(raw.charCodeAt(i) ^ secret.charCodeAt(i % secret.length));
+    }
+    return 'IK422:' + btoa(unescape(encodeURIComponent(xored)));
+  }
+
+  function showToast(msg) {
+    const c = document.getElementById('toast-container');
+    const t = document.createElement('div');
+    t.className = 'px-4 py-2.5 rounded-xl bg-slate-900 text-white text-xs font-semibold shadow-lg border border-slate-700 flex items-center gap-2 transition-opacity duration-300';
+    t.innerHTML = `<i class="fa-solid fa-circle-info text-blue-400"></i><span>${msg}</span>`;
+    c.appendChild(t);
+    setTimeout(() => { t.style.opacity = '0'; setTimeout(() => t.remove(), 300); }, 2500);
+  }
+
+  let audioCtx = null;
+  function playClick(freq = 500, dur = 0.04) {
+    try {
+      if (!audioCtx) audioCtx = new (window.AudioContext || window.webkitAudioContext)();
+      if (audioCtx.state === 'suspended') audioCtx.resume();
+      const o = audioCtx.createOscillator(), g = audioCtx.createGain();
+      o.type = 'triangle'; o.frequency.setValueAtTime(freq, audioCtx.currentTime);
+      o.frequency.exponentialRampToValueAtTime(160, audioCtx.currentTime + dur);
+      g.gain.setValueAtTime(0.08, audioCtx.currentTime);
+      g.gain.exponentialRampToValueAtTime(0.001, audioCtx.currentTime + dur);
+      o.connect(g); g.connect(audioCtx.destination);
+      o.start(); o.stop(audioCtx.currentTime + dur + 0.01);
+    } catch (_) {}
+  }
+
+  function runBusyOverlay(title, sub, ms, cb) {
+    const m = document.getElementById('busy-modal');
+    document.getElementById('busy-title').innerText = title;
+    document.getElementById('busy-sub').innerText = sub;
+    m.classList.remove('hidden'); m.classList.add('flex');
+    setTimeout(() => { m.classList.add('hidden'); m.classList.remove('flex'); if (cb) cb(); }, ms);
+  }
+
+  let confirmCallback = null;
+  function openConfirmModal(title, bodyHtml, onOk) {
+    document.getElementById('confirm-title').innerText = title;
+    document.getElementById('confirm-body').innerHTML = bodyHtml;
+    confirmCallback = onOk;
+    const m = document.getElementById('confirm-modal');
+    m.classList.remove('hidden'); m.classList.add('flex');
+  }
+  function closeConfirmModal() {
+    const m = document.getElementById('confirm-modal');
+    m.classList.add('hidden'); m.classList.remove('flex');
+    confirmCallback = null;
+  }
+  document.getElementById('confirm-ok-btn').addEventListener('click', () => {
+    const fn = confirmCallback; closeConfirmModal(); if (fn) fn();
+  });
+
+  document.addEventListener('mousemove', (e) => {
+    const p = document.getElementById('cursor-pill');
+    if (!p.classList.contains('hidden')) { p.style.left = e.clientX + 'px'; p.style.top = e.clientY + 'px'; }
+  });
+  document.addEventListener('keydown', (e) => { if (e.key === 'Escape') holsterActiveTool(); });
+
+  /* ==========================================================================
+     2. BENCH DEFINITIONS & COMPLETE SELF-SUFFICIENT CONTROLLED SOP MANUALS
+     ========================================================================== */
+  const BENCH_META = [
+    {
+      id: 'ifa',
+      name: 'Indirect Immunofluorescence (HEp-2 ANA)',
+      short: 'HEp-2 IFA (5 pts)',
+      icon: 'fa-microscope',
+      clos: ['1.1', '2.1', '2.2', '2.6', '3.1'],
+      hasInstrument: true
+    },
+    {
+      id: 'poct',
+      name: 'Rapid POCT Membrane Cassette Panel',
+      short: 'POCT Cassettes (5 pts)',
+      icon: 'fa-vial-circle-check',
+      clos: ['1.2', '2.1', '2.2', '2.6'],
+      hasInstrument: false
+    }
+  ];
+
+  const SOP_DOCS = {
+    ifa: {
+      code: 'MACHS-SOP-IMM-01 • Rev 2026',
+      title: 'Indirect Immunofluorescence Assay (HEp-2 ANA Screening)',
+      summary: 'Load Pos Ctrl (W1), Neg Ctrl (W2), Unknown A (W3), Unknown B (W4) using fresh tips → 37°C Dark Chamber → PBS Wash → FITC-AHG + Evans Blue → 2nd 37°C Incubation → PBS Wash → Buffered Glycerol & #1.5 Coverslip → FITC 490/520nm Scope (Z ≈ 50 µm).',
+      html: `
+        <div class="grid grid-cols-2 gap-3 p-3 bg-slate-50 rounded-xl border border-slate-200 text-[11px]">
+          <div><strong>Department:</strong> Clinical Immunology & Serology</div>
+          <div><strong>Aligned CLOs:</strong> 1.1, 2.1, 2.2, 2.6, 3.1</div>
+          <div><strong>Substrate:</strong> Pre-fixed HEp-2 Cell 4-Well Teflon Slide</div>
+          <div><strong>Fluorophore:</strong> FITC (Ex 490 nm / Em 520 nm) + Evans Blue</div>
+        </div>
+
+        <h4 class="font-black text-slate-900 uppercase text-[11px] border-b pb-1">1. Clinical Principle</h4>
+        <p>Patient serum autoantibodies bind nuclear antigens inside fixed human epithelial (HEp-2) cells. After PBS washing removes unbound serum proteins, FITC-conjugated Anti-Human Immunoglobulin (AHG) with Evans Blue counterstain is applied. Bound complexes glow bright apple-green (520 nm) against brick-red counterstained cells under UV epifluorescence microscopy.</p>
+
+        <h4 class="font-black text-slate-900 uppercase text-[11px] border-b pb-1">2. Step-by-Step Procedure</h4>
+        <ol class="list-decimal pl-5 space-y-1">
+          <li><strong>Load Primary Sera:</strong> Click <strong>P50 Pipette</strong> and click <strong>Mount Sterile Tip</strong>. Click a serum vial to aspirate 25 µL, then click its matching slide well: <strong>Pos Ctrl → W1</strong>, <strong>Neg Ctrl → W2</strong>, <strong>Unknown A → W3</strong>, <strong>Unknown B → W4</strong>. <em>Important: Click <strong>Eject Tip</strong> and mount a fresh sterile tip between different sera to prevent cross-contamination.</em></li>
+          <li><strong>1st Incubation:</strong> Click the <strong>37°C Humidified Dark Chamber</strong> to allow primary antibodies to bind HEp-2 nuclear antigens.</li>
+          <li><strong>1st Wash:</strong> Click the <strong>PBS Coplin Wash Jar</strong> to rinse away unbound serum proteins.</li>
+          <li><strong>Apply Conjugate:</strong> Click <strong>FITC-AHG + Evans Blue</strong> and click all four wells (<strong>W1–W4</strong>).</li>
+          <li><strong>2nd Incubation:</strong> Click the <strong>37°C Humidified Dark Chamber</strong> again to bind the fluorescent conjugate protected from light.</li>
+          <li><strong>2nd Wash:</strong> Click the <strong>PBS Coplin Wash Jar</strong> to wash off excess free conjugate (skipping this step causes bright green background haze).</li>
+          <li><strong>Mount Coverslip:</strong> Click <strong>Buffered Glycerol</strong> and apply to all four wells (W1–W4) to prevent UV photobleaching, then click <strong>#1.5 Coverslip</strong> and click the slide to seal it.</li>
+          <li><strong>Epifluorescence Microscopy:</strong> Switch to the <strong>Epifluorescence Scope</strong> tab. Confirm <strong>FITC (490/520 nm)</strong> is selected and the <strong>UV Shutter is OPEN</strong>. Adjust the <strong>Fine Z-Focus</strong> slider to ~50 µm for crisp cellular focus, and inspect W1, W2, W3, and W4.</li>
+        </ol>
+
+        <h4 class="font-black text-slate-900 uppercase text-[11px] border-b pb-1">3. Quality Control & Visual Pattern Atlas</h4>
+        <p><strong>Run Control Validity:</strong> W1 (Positive Control) must show bright apple-green nuclear fluorescence (Homogeneous). W2 (Negative Control) must show brick-red Evans Blue cells with NO apple-green nuclear staining and a clean dark background.</p>
+
+        <div class="grid grid-cols-5 gap-2 text-center my-2">
+          <div class="p-2 rounded-xl bg-slate-950 text-white border border-slate-700">
+            <svg viewBox="0 0 60 60" class="w-12 h-12 mx-auto"><ellipse cx="30" cy="30" rx="24" ry="18" fill="#991b1b"/><circle cx="30" cy="30" r="12" fill="#22c55e"/></svg>
+            <div class="text-[10px] font-black text-emerald-300 mt-1">Homogeneous</div>
+            <div class="text-[8.5px] text-slate-300">Smooth solid green nucleus</div>
+          </div>
+          <div class="p-2 rounded-xl bg-slate-950 text-white border border-slate-700">
+            <svg viewBox="0 0 60 60" class="w-12 h-12 mx-auto"><ellipse cx="30" cy="30" rx="24" ry="18" fill="#991b1b"/><circle cx="30" cy="30" r="12" fill="#14532d"/><circle cx="25" cy="26" r="2" fill="#4ade80"/><circle cx="32" cy="24" r="2" fill="#4ade80"/><circle cx="35" cy="31" r="2" fill="#4ade80"/><circle cx="28" cy="34" r="2" fill="#4ade80"/><circle cx="23" cy="32" r="2" fill="#4ade80"/><circle cx="30" cy="29" r="2" fill="#4ade80"/></svg>
+            <div class="text-[10px] font-black text-emerald-300 mt-1">Speckled</div>
+            <div class="text-[8.5px] text-slate-300">Many glowing fine speckles</div>
+          </div>
+          <div class="p-2 rounded-xl bg-slate-950 text-white border border-slate-700">
+            <svg viewBox="0 0 60 60" class="w-12 h-12 mx-auto"><ellipse cx="30" cy="30" rx="24" ry="18" fill="#991b1b"/><circle cx="30" cy="30" r="12" fill="#450a0a"/><circle cx="25" cy="27" r="2.3" fill="#86efac"/><circle cx="34" cy="26" r="2.3" fill="#86efac"/><circle cx="30" cy="34" r="2.3" fill="#86efac"/><circle cx="36" cy="33" r="2.3" fill="#86efac"/><circle cx="24" cy="34" r="2.3" fill="#86efac"/></svg>
+            <div class="text-[10px] font-black text-emerald-300 mt-1">Centromere</div>
+            <div class="text-[8.5px] text-slate-300">Discrete bright uniform dots</div>
+          </div>
+          <div class="p-2 rounded-xl bg-slate-950 text-white border border-slate-700">
+            <svg viewBox="0 0 60 60" class="w-12 h-12 mx-auto"><ellipse cx="30" cy="30" rx="24" ry="18" fill="#991b1b"/><circle cx="30" cy="30" r="12" fill="#450a0a"/><circle cx="26" cy="28" r="4.2" fill="#4ade80"/><circle cx="35" cy="33" r="3.4" fill="#4ade80"/></svg>
+            <div class="text-[10px] font-black text-emerald-300 mt-1">Nucleolar</div>
+            <div class="text-[8.5px] text-slate-300">1–3 large bright nucleoli</div>
+          </div>
+          <div class="p-2 rounded-xl bg-slate-950 text-white border border-slate-700">
+            <svg viewBox="0 0 60 60" class="w-12 h-12 mx-auto"><ellipse cx="30" cy="30" rx="24" ry="18" fill="#991b1b"/><circle cx="30" cy="30" r="12" fill="#450a0a"/></svg>
+            <div class="text-[10px] font-black text-rose-300 mt-1">Negative</div>
+            <div class="text-[8.5px] text-slate-300">Brick-red only; no green</div>
+          </div>
+        </div>
+
+        <table class="w-full border-collapse border border-slate-300 text-[11px]">
+          <thead class="bg-slate-100">
+            <tr>
+              <th class="border border-slate-300 p-1.5 text-left">ANA Pattern</th>
+              <th class="border border-slate-300 p-1.5 text-left">Primary Autoantigen / Clinical Association</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr><td class="border border-slate-300 p-1.5 font-bold">Homogeneous</td><td class="border border-slate-300 p-1.5">SLE (Anti-dsDNA / Histones)</td></tr>
+            <tr><td class="border border-slate-300 p-1.5 font-bold">Speckled</td><td class="border border-slate-300 p-1.5">MCTD / Sjögren (Anti-Sm / RNP / SS-A)</td></tr>
+            <tr><td class="border border-slate-300 p-1.5 font-bold">Centromere</td><td class="border border-slate-300 p-1.5">CREST / Limited Systemic Sclerosis</td></tr>
+            <tr><td class="border border-slate-300 p-1.5 font-bold">Nucleolar</td><td class="border border-slate-300 p-1.5">Systemic Sclerosis (Anti-Scl-70 / Fibrillarin)</td></tr>
+            <tr><td class="border border-slate-300 p-1.5 font-bold">Negative</td><td class="border border-slate-300 p-1.5">Normal / Non-Reactive</td></tr>
+          </tbody>
+        </table>`
+    },
+    poct: {
+      code: 'MACHS-SOP-IMM-04 • Rev 2026',
+      title: 'Rapid Membrane-Based POCT Lateral Flow Cassettes',
+      summary: 'Dispense 3 drops specimen + 2 drops Chase Buffer into Sample Well (S) for Cassettes #1–#4 → Run 15-Min Timer → Read bands per Figure 10-4 → If a high-concentration suspect gives a faint/absent T-line (Hook Effect), dilute that specimen 1:10 on the Spare Cassette.',
+      html: `
+        <div class="grid grid-cols-2 gap-3 p-3 bg-slate-50 rounded-xl border border-slate-200 text-[11px]">
+          <div><strong>Method:</strong> Immunochromatographic Lateral Flow (POCT)</div>
+          <div><strong>Aligned CLOs:</strong> 1.2, 2.1, 2.2, 2.6</div>
+          <div><strong>Indicator Label:</strong> Colloidal Gold Nanoparticle (AuNP) Conjugate</div>
+          <div><strong>Development Time:</strong> 15 Minutes (Capillary Flow)</div>
+        </div>
+
+        <h4 class="font-black text-slate-900 uppercase text-[11px] border-b pb-1">1. Clinical Principle</h4>
+        <p>Liquid specimen applied to the <strong>Sample Pad (S)</strong> migrates laterally by capillary action across a nitrocellulose membrane, rehydrating ruby-red colloidal gold-conjugated detection antibodies. Target antigen forms a visible red sandwich band at the <strong>Test Line (T)</strong>, while excess mobile conjugate is captured by anti-species antibodies at the <strong>Control Line (C)</strong> to verify proper flow and strip integrity.</p>
+
+        <h4 class="font-black text-slate-900 uppercase text-[11px] border-b pb-1">2. Step-by-Step Procedure</h4>
+        <ol class="list-decimal pl-5 space-y-1">
+          <li><strong>Dispense Patient Specimens (3 Drops):</strong> Click <strong>Transfer Dropper</strong> and click <strong>Mount Fresh Tip</strong>. Click Specimen Tube <strong>#1</strong> to draw 3 drops (100 µL), then click the circular <strong>Sample Well (S)</strong> on Cassette <strong>#1</strong> to dispense. Click <strong>Eject Tip</strong> and mount a fresh tip before moving to Specimens <strong>#2, #3, and #4</strong>.</li>
+          <li><strong>Add Running / Chase Buffer (2 Drops):</strong> Click the <strong>Chase Buffer</strong> bottle and click the <strong>Sample Well (S)</strong> on all four cassettes (<strong>#1–#4</strong>) to dispense 2 drops of buffer and mobilize capillary flow.</li>
+          <li><strong>Run Capillary Migration:</strong> Click <strong>Run 15-Min Timer</strong> and examine the <strong>C (Control)</strong> and <strong>T (Test)</strong> bands in each cassette window.</li>
+          <li><strong>Troubleshooting — High-Dose Hook Effect:</strong> Extreme antigen excess can saturate both mobile conjugate and T-line capture sites separately, preventing sandwich formation and causing a <strong>false-negative or paradoxically faint T-line</strong> despite a valid C-line. If the clinical requisition flags a specimen with suspected very high analyte levels yet its T-line appears absent/very faint, select that specimen in the <strong>1:10 Serum Dilution & Retest</strong> box and click <strong>Dilute 1:10 & Retest</strong> to run it on a fresh Spare Cassette. If a strong red T-line appears after 1:10 dilution, report it as <strong>Positive — Hook Effect Resolved</strong>.</li>
+        </ol>
+
+        <h4 class="font-black text-slate-900 uppercase text-[11px] border-b pb-1">3. Figure 10-4 Interpretation Standard (MDLB 422)</h4>
+        <div class="grid grid-cols-3 gap-3 text-center my-2">
+          <div class="p-3 rounded-xl bg-slate-900 text-white border border-emerald-500/40">
+            <div class="text-[11px] font-black text-emerald-400 uppercase">Positive</div>
+            <div class="my-2 flex items-center justify-around bg-white py-2 px-4 rounded border border-slate-300">
+              <div class="flex flex-col items-center"><span class="text-[8px] font-black text-slate-500">C</span><span class="w-2 h-6 bg-rose-600 rounded-sm"></span></div>
+              <div class="flex flex-col items-center"><span class="text-[8px] font-black text-slate-500">T</span><span class="w-2 h-6 bg-rose-600 rounded-sm"></span></div>
+            </div>
+            <div class="text-[10px] text-slate-200">Distinct red bands at <strong>BOTH C and T</strong> lines.</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-900 text-white border border-sky-500/40">
+            <div class="text-[11px] font-black text-sky-400 uppercase">Negative</div>
+            <div class="my-2 flex items-center justify-around bg-white py-2 px-4 rounded border border-slate-300">
+              <div class="flex flex-col items-center"><span class="text-[8px] font-black text-slate-500">C</span><span class="w-2 h-6 bg-rose-600 rounded-sm"></span></div>
+              <div class="flex flex-col items-center"><span class="text-[8px] font-black text-slate-500">T</span><span class="w-2 h-6 bg-transparent rounded-sm"></span></div>
+            </div>
+            <div class="text-[10px] text-slate-200">Single red band at <strong>Control (C) ONLY</strong>; no T-line.</div>
+          </div>
+          <div class="p-3 rounded-xl bg-slate-900 text-white border border-amber-500/40">
+            <div class="text-[11px] font-black text-amber-400 uppercase">Invalid</div>
+            <div class="my-2 flex items-center justify-around bg-white py-2 px-4 rounded border border-slate-300">
+              <div class="flex flex-col items-center"><span class="text-[8px] font-black text-slate-500">C</span><span class="w-2 h-6 bg-transparent rounded-sm"></span></div>
+              <div class="flex flex-col items-center"><span class="text-[8px] font-black text-slate-500">T</span><span class="w-2 h-6 bg-rose-500/60 rounded-sm"></span></div>
+            </div>
+            <div class="text-[10px] text-slate-200"><strong>NO Control (C) line</strong> (even if T appears). Report <strong>Invalid</strong>.</div>
+          </div>
+        </div>`
+    }
+  };
+
+  /* ==========================================================================
+     3. GLOBAL EXAM STATE & OBJECTIVE AUDIT LOGGER
+     ========================================================================== */
+  const ExamApp = {
+    sessionId: '',
+    student: { name: '', id: '', section: '' },
+    examStartTime: null,
+    examEndTime: null,
+    timerInterval: null,
+    stationIds: ['ifa', 'poct'],
+    activeSlot: 0,
+    activeSubView: 'bench',
+    records: {},
+    benchState: {}
+  };
+
+  function getActiveStationId() { return ExamApp.stationIds[ExamApp.activeSlot]; }
+  function getActiveRecord() { return ExamApp.records[getActiveStationId()]; }
+  function getActiveBench() { return ExamApp.benchState[getActiveStationId()]; }
+
+  function logEvent(stId, category, detail) {
+    const rec = ExamApp.records[stId];
+    if (!rec || rec.locked) return;
+    rec.actionLog.push({ seq: rec.actionLog.length + 1, time: nowTimeStr(), category, detail });
+  }
+
+  function updateHandUI(label, active = false) {
+    const dot = document.getElementById('hand-dot');
+    const lbl = document.getElementById('hand-label');
+    const hol = document.getElementById('btn-holster');
+    const pill = document.getElementById('cursor-pill');
+    lbl.innerText = label || 'Hands Free';
+    if (active) {
+      dot.className = 'w-2.5 h-2.5 rounded-full bg-blue-400 animate-pulse shrink-0';
+      hol.classList.remove('hidden');
+      pill.classList.remove('hidden');
+      document.getElementById('cursor-pill-text').innerText = label;
+    } else {
+      dot.className = 'w-2.5 h-2.5 rounded-full bg-slate-500 shrink-0';
+      hol.classList.add('hidden');
+      pill.classList.add('hidden');
+    }
+  }
+
+  function holsterActiveTool() {
+    const stId = getActiveStationId();
+    const st = stId ? ExamApp.benchState[stId] : null;
+    if (!st) return;
+    if (st.tool || st.fluid) {
+      st.tool = null; st.hasTip = false; st.tipSource = null; st.fluid = null;
+      playClick(320);
+      updateHandUI('Hands Free', false);
+      renderActiveStation();
+    }
+  }
+
+  /* ==========================================================================
+     4. EXAM LIFECYCLE, NAVIGATION, SOP & RESET HANDLERS
+     ========================================================================== */
+  function startPracticalExam() {
+    const name = document.getElementById('inp-name').value.trim();
+    const id = document.getElementById('inp-id').value.trim();
+    const sec = document.getElementById('inp-section').value.trim();
+    const pledge = document.getElementById('inp-pledge').checked;
+
+    if (!name || !id || !sec) return showToast('Please enter Full Name, Student ID, and Section.');
+    if (!pledge) return showToast('Please confirm the academic integrity pledge to begin.');
+
+    ExamApp.student = { name, id, section: sec };
+    ExamApp.sessionId = `MDLB422-${id.replace(/\W+/g, '').slice(-6)}-${randInt(1000, 9999)}`;
+    ExamApp.examStartTime = new Date();
+
+    document.getElementById('header-student-text').innerText = `${name} (${id}) • ${sec}`;
+    document.getElementById('header-student-pill').classList.remove('hidden');
+    document.getElementById('header-exam-nav').classList.remove('hidden');
+    document.getElementById('header-exam-nav').classList.add('flex');
+    document.getElementById('header-timer-box').classList.remove('hidden');
+    document.getElementById('header-timer-box').classList.add('flex');
+
+    ExamApp.stationIds.forEach(stId => {
+      const gen = STATIONS[stId].generateUnknown();
+      ExamApp.records[stId] = {
+        stationId: stId,
+        accession: gen.accession,
+        vignette: gen.vignette,
+        trueUnknown: gen.truth,
+        instructorKey: encodeInstructorKey({ st: stId, acc: gen.accession, sid: id, truth: gen.truth }),
+        startedAt: null, submittedAt: null, durationSec: 0,
+        resets: 0, sopOpens: 0, actionLog: [],
+        metrics: {}, submission: null, snapshotDataUrl: '', snapshotHtml: '', locked: false
+      };
+      ExamApp.benchState[stId] = STATIONS[stId].createFreshBench(gen.truth);
+    });
+
+    document.getElementById('view-login').classList.add('hidden');
+    document.getElementById('view-workspace').classList.remove('hidden');
+    document.getElementById('view-workspace').classList.add('flex');
+
+    ExamApp.timerInterval = setInterval(() => {
+      const secs = Math.floor((Date.now() - ExamApp.examStartTime.getTime()) / 1000);
+      document.getElementById('header-elapsed').innerText =
+        `${String(Math.floor(secs / 60)).padStart(2, '0')}:${String(secs % 60).padStart(2, '0')}`;
+    }, 1000);
+
+    window.addEventListener('beforeunload', (e) => {
+      if (!ExamApp.examEndTime) { e.preventDefault(); e.returnValue = ''; }
+    });
+
+    openExamStation(0);
+    playClick(620);
+    showToast('Final Practical started. Randomized unknowns assigned.');
+  }
+
+  function updateHeaderPills() {
+    [0, 1].forEach(slot => {
+      const meta = BENCH_META[slot];
+      const rec = ExamApp.records[meta.id];
+      const btn = document.getElementById(`pill-st-${slot}`);
+      const isActive = (ExamApp.activeSlot === slot) && !document.getElementById('view-workspace').classList.contains('hidden');
+      let cls = 'px-3.5 py-1.5 rounded-full text-xs font-bold border transition flex items-center gap-1.5 ';
+      if (rec.locked) cls += isActive ? 'bg-slate-900 text-white border-slate-900' : 'bg-blue-50 text-blue-800 border-blue-200';
+      else if (isActive) cls += 'bg-blue-700 text-white border-blue-700 shadow-sm';
+      else cls += 'bg-white text-slate-700 border-slate-300 hover:bg-slate-50';
+      btn.className = cls;
+      btn.innerHTML = `<i class="fa-solid ${rec.locked ? 'fa-lock' : meta.icon}"></i> B${slot + 1}: ${meta.short}`;
+    });
+
+    const bothDone = ExamApp.stationIds.every(id => ExamApp.records[id].locked);
+    const repBtn = document.getElementById('pill-report');
+    repBtn.disabled = !bothDone;
+    repBtn.className = bothDone
+      ? 'px-3.5 py-1.5 rounded-full text-xs font-bold border border-rose-700 bg-rose-700 text-white shadow-sm hover:bg-rose-800 transition flex items-center gap-1.5'
+      : 'px-3.5 py-1.5 rounded-full text-xs font-bold border border-slate-200 bg-slate-100 text-slate-400 transition flex items-center gap-1.5';
+  }
+
+  function openExamStation(slotIdx) {
+    holsterActiveTool();
+    ExamApp.activeSlot = slotIdx;
+    ExamApp.activeSubView = 'bench';
+
+    document.getElementById('view-complete').classList.add('hidden');
+    document.getElementById('view-workspace').classList.remove('hidden');
+    document.getElementById('view-workspace').classList.add('flex');
+
+    const meta = BENCH_META[slotIdx];
+    const stId = meta.id;
+    const rec = ExamApp.records[stId];
+    const sop = SOP_DOCS[stId];
+
+    if (!rec.startedAt) {
+      rec.startedAt = new Date();
+      logEvent(stId, 'Session', `Bench opened. Randomized unknown ${rec.accession} assigned.`);
+    }
+
+    document.getElementById('ws-station-badge').innerText = `Bench ${slotIdx + 1} of 2 • 5 Pts`;
+    document.getElementById('ws-station-title').innerText = meta.name;
+    document.getElementById('ws-accession').innerText = `Accession: ${rec.accession}`;
+    document.getElementById('ws-clos').innerText = `CLOs: ${meta.clos.join(', ')}`;
+    document.getElementById('side-accession').innerText = rec.accession;
+    document.getElementById('side-vignette').innerHTML = rec.vignette;
+
+    document.getElementById('sop-hover-code').innerText = sop.code;
+    document.getElementById('sop-hover-title').innerText = sop.title;
+    document.getElementById('sop-hover-summary').innerText = sop.summary;
+
+    const subTabs = document.getElementById('ws-subview-tabs');
+    if (meta.hasInstrument) { subTabs.classList.remove('hidden'); subTabs.classList.add('flex'); }
+    else { subTabs.classList.add('hidden'); subTabs.classList.remove('flex'); }
+
+    renderInterpretationPanel();
+    updateSubViewTabs();
+    updateHeaderPills();
+    renderActiveStation();
+  }
+
+  function switchWorkspaceSubView(sub) {
+    holsterActiveTool();
+    ExamApp.activeSubView = sub;
+    logEvent(getActiveStationId(), 'Navigation', `Switched view to ${sub === 'bench' ? 'Wet Bench' : 'Epifluorescence Microscope'}.`);
+    updateSubViewTabs();
+    renderActiveStation();
+  }
+
+  function updateSubViewTabs() {
+    const b = document.getElementById('subtab-bench');
+    const i = document.getElementById('subtab-inst');
+    if (ExamApp.activeSubView === 'bench') {
+      b.className = 'px-3.5 py-1 rounded-lg bg-white text-slate-900 shadow-sm';
+      i.className = 'px-3.5 py-1 rounded-lg text-slate-600 hover:text-slate-900';
+    } else {
+      b.className = 'px-3.5 py-1 rounded-lg text-slate-600 hover:text-slate-900';
+      i.className = 'px-3.5 py-1 rounded-lg bg-white text-slate-900 shadow-sm';
+    }
+  }
+
+  function openActiveSOP() {
+    const stId = getActiveStationId();
+    const sop = SOP_DOCS[stId];
+    ExamApp.records[stId].sopOpens++;
+    logEvent(stId, 'SOP', `Consulted Controlled SOP (${sop.code}).`);
+    document.getElementById('sop-doc-code').innerText = sop.code;
+    document.getElementById('sop-doc-title').innerText = sop.title;
+    document.getElementById('sop-doc-body').innerHTML = sop.html;
+    const m = document.getElementById('sop-modal');
+    m.classList.remove('hidden'); m.classList.add('flex');
+  }
+  function closeSOPModal() {
+    const m = document.getElementById('sop-modal');
+    m.classList.add('hidden'); m.classList.remove('flex');
+  }
+
+  function promptResetBench() {
+    const rec = getActiveRecord();
+    if (rec.locked) return showToast('This bench is already finalized and locked.');
+    openConfirmModal(
+      'Reset Practical Bench?',
+      `Resetting clears all reagents, specimens, and results on this bench back to baseline.<br><br>Your assigned unknown (<strong>${rec.accession}</strong>) stays the same, and this reset will be recorded in your report.`,
+      () => {
+        const stId = getActiveStationId();
+        rec.resets++;
+        ExamApp.benchState[stId] = STATIONS[stId].createFreshBench(rec.trueUnknown);
+        ExamApp.activeSubView = 'bench';
+        updateSubViewTabs();
+        updateHandUI('Hands Free', false);
+        logEvent(stId, 'Reset', `Bench reset performed (Reset #${rec.resets}).`);
+        renderActiveStation();
+        showToast(`Bench reset (#${rec.resets}). Assigned unknown preserved.`);
+      }
+    );
+  }
+
+  function renderInterpretationPanel() {
+    const stId = getActiveStationId();
+    const rec = getActiveRecord();
+    const fieldsEl = document.getElementById('interpretation-fields');
+    fieldsEl.innerHTML = STATIONS[stId].renderInterpretationForm(rec);
+
+    const notesEl = document.getElementById('inp-tech-notes');
+    const subBtn = document.getElementById('btn-submit-station');
+    const resetBtn = document.getElementById('ws-reset-btn');
+    const badge = document.getElementById('side-submit-status');
+
+    if (rec.locked && rec.submission) {
+      notesEl.value = rec.submission.notes || '';
+      notesEl.disabled = true;
+      fieldsEl.querySelectorAll('select, input').forEach(el => {
+        if (rec.submission.fields[el.id] !== undefined) el.value = rec.submission.fields[el.id];
+        el.disabled = true;
+      });
+      subBtn.disabled = true;
+      subBtn.className = 'w-full py-2.5 rounded-xl bg-slate-200 text-slate-500 font-extrabold text-xs flex items-center justify-center gap-2 cursor-not-allowed';
+      subBtn.innerHTML = '<i class="fa-solid fa-check"></i> Bench Finalized & Locked';
+      resetBtn.disabled = true;
+      badge.innerText = 'Locked';
+      badge.className = 'text-[9.5px] font-mono font-bold px-2 py-0.5 rounded bg-blue-100 text-blue-800';
+    } else {
+      notesEl.value = '';
+      notesEl.disabled = false;
+      subBtn.disabled = false;
+      subBtn.className = 'w-full py-2.5 rounded-xl bg-blue-700 hover:bg-blue-800 text-white font-extrabold text-xs shadow-md transition flex items-center justify-center gap-2';
+      subBtn.innerHTML = '<i class="fa-solid fa-lock"></i> Finalize & Submit Bench';
+      resetBtn.disabled = false;
+      badge.innerText = 'In Progress';
+      badge.className = 'text-[9.5px] font-mono font-bold px-2 py-0.5 rounded bg-slate-100 text-slate-600';
+    }
+  }
+
+  function promptSubmitStation() {
+    const stId = getActiveStationId();
+    const rec = getActiveRecord();
+    if (rec.locked) return;
+
+    const collected = STATIONS[stId].collectInterpretation();
+    if (!collected.valid) return showToast(collected.message || 'Complete all required interpretation fields.');
+
+    const meta = BENCH_META.find(b => b.id === stId);
+    openConfirmModal(
+      'Finalize & Lock Bench?',
+      `Submitting permanently records your bench log and interpretation for <strong>${meta.name}</strong>.<br><br>No score or right/wrong feedback is shown during the exam. Proceed?`,
+      () => {
+        holsterActiveTool();
+        rec.submittedAt = new Date();
+        rec.durationSec = Math.max(1, Math.round((rec.submittedAt - rec.startedAt) / 1000));
+        rec.submission = {
+          fields: collected.rawValues,
+          summaryRows: collected.summaryRows,
+          notes: document.getElementById('inp-tech-notes').value.trim()
+        };
+        const snap = STATIONS[stId].captureMetricsAndSnapshot(ExamApp.benchState[stId], rec);
+        rec.metrics = snap.metrics;
+        rec.snapshotDataUrl = snap.dataUrl || '';
+        rec.snapshotHtml = snap.html || '';
+        rec.locked = true;
+        logEvent(stId, 'Submission', 'Bench finalized and clinical interpretation locked.');
+
+        updateHeaderPills();
+        renderInterpretationPanel();
+        renderActiveStation();
+
+        const otherSlot = ExamApp.activeSlot === 0 ? 1 : 0;
+        const otherRec = ExamApp.records[ExamApp.stationIds[otherSlot]];
+        if (!otherRec.locked) {
+          showToast('Bench recorded. Opening your second bench.');
+          setTimeout(() => openExamStation(otherSlot), 600);
+        } else {
+          ExamApp.examEndTime = new Date();
+          if (ExamApp.timerInterval) clearInterval(ExamApp.timerInterval);
+          showToast('Both benches finalized. Ready to export PDF Dossier.');
+          setTimeout(() => showFinalSummaryView(), 600);
+        }
+      }
+    );
+  }
+
+  function showFinalSummaryView() {
+    holsterActiveTool();
+    document.getElementById('view-workspace').classList.add('hidden');
+    document.getElementById('view-workspace').classList.remove('flex');
+    document.getElementById('view-complete').classList.remove('hidden');
+    document.getElementById('complete-session-id').innerText = `Session ID: ${ExamApp.sessionId}`;
+
+    document.getElementById('complete-summary-cards').innerHTML = ExamApp.stationIds.map((stId, idx) => {
+      const meta = BENCH_META[idx];
+      const rec = ExamApp.records[stId];
+      const m = Math.floor(rec.durationSec / 60), s = rec.durationSec % 60;
+      return `
+        <div class="p-4 rounded-2xl border border-slate-200 bg-slate-50 space-y-1">
+          <div class="flex items-center justify-between text-[10px] font-mono font-bold">
+            <span class="text-blue-700">BENCH ${idx + 1} (5 PTS) • ${rec.accession}</span>
+            <span class="text-slate-500">${m}m ${s}s</span>
+          </div>
+          <div class="text-xs font-black text-slate-900">${meta.name}</div>
+          <div class="text-[10.5px] text-slate-600">Logged Actions: <strong>${rec.actionLog.length}</strong> • Resets: <strong>${rec.resets}</strong> • SOP Views: <strong>${rec.sopOpens}</strong></div>
+        </div>
+      `;
+    }).join('');
+    updateHeaderPills();
+  }
+
+  function renderActiveStation() {
+    const stId = getActiveStationId();
+    if (!stId) return;
+    STATIONS[stId].renderStage(document.getElementById('ws-stage-container'), ExamApp.benchState[stId], getActiveRecord(), ExamApp.activeSubView);
+  }
+
+  /* ==========================================================================
+     5. BENCH ENGINES (BENCH 1: HEp-2 IFA | BENCH 2: RAPID POCT CASSETTES)
+     ========================================================================== */
+  const STATIONS = {};
+
+  /* --------------------------------------------------------------------------
+     BENCH 1 (5 PTS): INDIRECT IMMUNOFLUORESCENCE ASSAY (HEp-2 ANA)
+     -------------------------------------------------------------------------- */
+  STATIONS.ifa = {
+    patterns: [
+      { id: 'Homogeneous', label: 'Homogeneous Nuclear', assoc: 'SLE (Anti-dsDNA / Histones)' },
+      { id: 'Speckled',    label: 'Speckled Nuclear',    assoc: 'MCTD / Sjögren (Anti-Sm / RNP / SS-A)' },
+      { id: 'Centromere',  label: 'Centromere',          assoc: 'CREST / Limited Systemic Sclerosis' },
+      { id: 'Nucleolar',   label: 'Nucleolar',           assoc: 'Systemic Sclerosis (Anti-Scl-70 / Fibrillarin)' },
+      { id: 'Negative',    label: 'Negative (Evans Blue Only)', assoc: 'Normal / Non-Reactive' }
+    ],
+    generateUnknown() {
+      const posPool = ['Homogeneous', 'Speckled', 'Centromere', 'Nucleolar'];
+      const patA = randChoice(posPool);
+      const patB = randChoice(['Homogeneous', 'Speckled', 'Centromere', 'Nucleolar', 'Negative'].filter(p => p !== patA));
+      const accession = makeAccession('IFA');
+      return {
+        accession,
+        vignette: `Two rheumatology referral sera (<strong>Unknown A</strong> & <strong>Unknown B</strong>, Accession ${accession}) were submitted for HEp-2 ANA Indirect Immunofluorescence screening with kit controls (W1 Pos Ctrl, W2 Neg Ctrl). Stain the slide per SOP, mount the coverslip, and identify both patterns under the epifluorescence microscope.`,
+        truth: { unknownA: patA, unknownB: patB, assocA: this.patterns.find(p => p.id === patA).assoc }
+      };
+    },
+    createFreshBench(truth) {
+      return {
+        tool: null, hasTip: false, tipSource: null, fluid: null,
+        tipCount: 0, tipReuseEvents: 0,
+        incubations: 0, washes: 0, mounted: false,
+        scopeWell: 0, filterCube: 'fitc', uvOpen: true, focusZ: 24, scopeViewedWells: {},
+        wells: [
+          { idx: 0, label: 'W1: Pos Ctrl', expected: 'pos',  truePat: 'Homogeneous',  loadedSerum: null, primaryInc: false, wash1: false, fitcAdded: false, fitcInc: false, wash2: false, glycerol: false, contaminated: false, bleach: 100 },
+          { idx: 1, label: 'W2: Neg Ctrl', expected: 'neg',  truePat: 'Negative',     loadedSerum: null, primaryInc: false, wash1: false, fitcAdded: false, fitcInc: false, wash2: false, glycerol: false, contaminated: false, bleach: 100 },
+          { idx: 2, label: 'W3: Unknown A',expected: 'unkA', truePat: truth.unknownA, loadedSerum: null, primaryInc: false, wash1: false, fitcAdded: false, fitcInc: false, wash2: false, glycerol: false, contaminated: false, bleach: 100 },
+          { idx: 3, label: 'W4: Unknown B',expected: 'unkB', truePat: truth.unknownB, loadedSerum: null, primaryInc: false, wash1: false, fitcAdded: false, fitcInc: false, wash2: false, glycerol: false, contaminated: false, bleach: 100 }
+        ]
+      };
+    },
+    renderStage(container, st, rec, subView) {
+      const locked = rec.locked;
+      if (subView === 'instrument') {
+        const w = st.wells[st.scopeWell];
+        st.scopeViewedWells[w.idx] = true;
+        container.innerHTML = `
+          <div class="dark-bench p-5 flex-1 grid grid-cols-12 gap-5 items-center">
+            <div class="col-span-12 md:col-span-5 space-y-4">
+              <div class="border-b border-slate-700 pb-2">
+                <div class="text-[10px] font-mono uppercase text-emerald-400">Epifluorescence Darkroom (40×)</div>
+                <h3 class="text-base font-black text-white">Microscope Controls</h3>
+              </div>
+
+              <div>
+                <div class="text-[10px] font-bold uppercase text-slate-400 mb-1.5">1. Select Slide Well</div>
+                <div class="grid grid-cols-2 gap-2">
+                  ${st.wells.map((wl, i) => `
+                    <button onclick="ifaAction('scopeWell', ${i})" class="py-2 px-3 rounded-xl text-xs font-bold border transition ${st.scopeWell === i ? 'bg-emerald-500 text-slate-950 border-emerald-400' : 'bg-slate-800 text-slate-200 border-slate-700 hover:bg-slate-700'}">${wl.label}</button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div>
+                <div class="text-[10px] font-bold uppercase text-slate-400 mb-1.5">2. Filter Cube</div>
+                <div class="grid grid-cols-2 gap-2">
+                  <button onclick="ifaAction('filter', 'fitc')" class="py-2 px-3 rounded-xl text-xs font-bold border ${st.filterCube==='fitc'?'bg-blue-600 text-white border-blue-400':'bg-slate-800 text-slate-300 border-slate-700'}">FITC (490/520nm)</button>
+                  <button onclick="ifaAction('filter', 'bright')" class="py-2 px-3 rounded-xl text-xs font-bold border ${st.filterCube==='bright'?'bg-amber-400 text-slate-950 border-amber-300':'bg-slate-800 text-slate-300 border-slate-700'}">Brightfield</button>
+                </div>
+              </div>
+
+              <div>
+                <div class="text-[10px] font-bold uppercase text-slate-400 mb-1.5">3. UV Excitation Shutter</div>
+                <button onclick="ifaAction('shutter')" class="w-full py-2 rounded-xl text-xs font-black border ${st.uvOpen?'bg-emerald-500 text-slate-950 border-emerald-400':'bg-slate-800 text-slate-300 border-slate-700'}">
+                  <i class="fa-solid fa-bolt mr-1.5"></i>UV Shutter: ${st.uvOpen ? 'OPEN' : 'CLOSED'}
+                </button>
+              </div>
+
+              <div>
+                <div class="flex justify-between text-[10px] font-bold uppercase text-slate-400 mb-1">
+                  <span>4. Fine Z-Focus</span>
+                  <span id="ifa-focus-readout" class="font-mono text-emerald-400">Z = ${st.focusZ} µm</span>
+                </div>
+                <input type="range" min="0" max="100" value="${st.focusZ}" oninput="ifaAction('focus', this.value)" class="w-full accent-emerald-400 cursor-pointer">
+              </div>
+
+              <div class="p-3 rounded-xl bg-slate-950 border border-slate-800 text-[10.5px] text-slate-300 space-y-1">
+                <div><strong>Coverslip:</strong> ${st.mounted ? 'Mounted' : 'Not Mounted'} • <strong>Glycerol:</strong> ${w.glycerol ? 'Yes' : 'No'}</div>
+                <div><strong>Fluorescence Stability:</strong> <span id="ifa-bleach-pct">${Math.round(w.bleach)}%</span></div>
+              </div>
+            </div>
+
+            <div class="col-span-12 md:col-span-7 flex flex-col items-center justify-center gap-3">
+              <div class="text-xs font-mono font-bold text-emerald-300 uppercase">${w.label} — ${st.filterCube === 'fitc' ? 'FITC 490/520nm' : 'Brightfield'}</div>
+              <canvas id="ifa-scope-canvas" width="340" height="340" class="rounded-full border-4 border-slate-700 shadow-[0_0_32px_rgba(16,185,129,0.20)] max-w-full"></canvas>
+              <div class="text-[11px] text-slate-400">Adjust Z-Focus and inspect W1–W4 before submitting.</div>
+            </div>
+          </div>
+        `;
+        requestAnimationFrame(() => STATIONS.ifa.drawWellToCanvas(document.getElementById('ifa-scope-canvas'), st, st.scopeWell, st.focusZ, st.filterCube, st.uvOpen));
+        return;
+      }
+
+      // Wet Bench View
+      container.innerHTML = `
+        <div class="bench-surface p-4 flex-1 flex flex-col justify-between gap-4">
+          <div class="bg-white/95 rounded-2xl border border-slate-300 p-3 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <button ${locked?'disabled':''} onclick="ifaAction('tool','pipette')" class="tool-btn px-3 py-2 rounded-xl bg-white border border-slate-300 text-xs font-bold flex items-center gap-1.5 ${st.tool==='pipette'?'equipped':''}">
+                <i class="fa-solid fa-syringe text-blue-700"></i> P50 Pipette
+              </button>
+              <button ${locked?'disabled':''} onclick="ifaAction('mountTip')" class="tool-btn px-3 py-2 rounded-xl bg-slate-800 text-white border border-slate-700 text-xs font-bold flex items-center gap-1.5">
+                <i class="fa-solid fa-grip text-sky-400"></i> Mount Sterile Tip
+              </button>
+              <button ${locked?'disabled':''} onclick="ifaAction('ejectTip')" class="tool-btn px-3 py-2 rounded-xl bg-rose-50 text-rose-800 border border-rose-200 text-xs font-bold flex items-center gap-1.5">
+                <i class="fa-solid fa-trash-can"></i> Eject Tip (${st.tipCount})
+              </button>
+            </div>
+            <div class="flex flex-wrap items-center gap-2">
+              <button ${locked?'disabled':''} onclick="ifaAction('tool','fitc')" class="tool-btn px-3 py-2 rounded-xl bg-emerald-50 border border-emerald-300 text-emerald-900 text-xs font-bold flex items-center gap-1.5 ${st.tool==='fitc'?'equipped':''}">
+                <i class="fa-solid fa-bottle-droplet text-emerald-600"></i> FITC-AHG + Evans Blue
+              </button>
+              <button ${locked?'disabled':''} onclick="ifaAction('tool','glycerol')" class="tool-btn px-3 py-2 rounded-xl bg-sky-50 border border-sky-300 text-sky-900 text-xs font-bold flex items-center gap-1.5 ${st.tool==='glycerol'?'equipped':''}">
+                <i class="fa-solid fa-droplet text-sky-600"></i> Buffered Glycerol
+              </button>
+              <button ${locked?'disabled':''} onclick="ifaAction('tool','coverslip')" class="tool-btn px-3 py-2 rounded-xl bg-white border border-slate-300 text-slate-800 text-xs font-bold flex items-center gap-1.5 ${st.tool==='coverslip'?'equipped':''}">
+                <i class="fa-regular fa-square text-slate-600"></i> #1.5 Coverslip
+              </button>
+            </div>
+          </div>
+
+          <div class="grid grid-cols-12 gap-4 items-center my-auto">
+            <!-- Equipment -->
+            <div class="col-span-12 md:col-span-3 flex flex-col gap-3">
+              <button ${locked?'disabled':''} onclick="ifaAction('incubate')" class="tool-btn p-4 rounded-2xl bg-slate-900 text-white border-2 border-slate-700 text-left space-y-1">
+                <div class="flex items-center justify-between">
+                  <i class="fa-solid fa-temperature-half text-emerald-400 text-lg"></i>
+                  <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-slate-800 text-emerald-300">37°C • Dark</span>
+                </div>
+                <div class="text-xs font-black mt-1">Humidified Dark Chamber</div>
+                <div class="text-[10.5px] text-slate-400">Incubations run: ${st.incubations}</div>
+              </button>
+
+              <button ${locked?'disabled':''} onclick="ifaAction('wash')" class="tool-btn p-4 rounded-2xl bg-white border-2 border-sky-300 text-left space-y-1">
+                <div class="flex items-center justify-between">
+                  <i class="fa-solid fa-water text-sky-600 text-lg"></i>
+                  <span class="font-mono text-[10px] px-2 py-0.5 rounded bg-sky-50 text-sky-800">PBS pH 7.4</span>
+                </div>
+                <div class="text-xs font-black text-slate-900 mt-1">PBS Coplin Wash Jar</div>
+                <div class="text-[10.5px] text-slate-500">Wash cycles run: ${st.washes}</div>
+              </button>
+            </div>
+
+            <!-- 4-Well HEp-2 Teflon Slide -->
+            <div class="col-span-12 md:col-span-6 flex flex-col items-center justify-center">
+              <div class="text-xs font-black uppercase tracking-wider text-slate-700 mb-2">4-Well HEp-2 Teflon Slide</div>
+              <div class="teflon-slide w-full max-w-[450px] h-[160px] flex overflow-hidden">
+                <div class="w-[80px] bg-slate-100 border-r-2 border-slate-400 p-2.5 flex flex-col justify-between text-slate-800 shrink-0">
+                  <div>
+                    <div class="text-[9px] font-black text-blue-800">MACHS</div>
+                    <div class="text-[11px] font-black">HEp-2</div>
+                    <div class="text-[8px] font-mono text-slate-500">${rec.accession}</div>
+                  </div>
+                  <div class="text-[8px] font-mono font-bold text-slate-500">${st.mounted ? 'MOUNTED' : 'OPEN'}</div>
+                </div>
+                <div class="flex-1 flex items-center justify-around px-2 relative z-10">
+                  ${st.wells.map(w => {
+                    let liq = 'transparent';
+                    if (w.glycerol) liq = 'rgba(186,230,253,0.45)';
+                    else if (w.fitcAdded && !w.wash2) liq = 'rgba(16,185,129,0.55)';
+                    else if (w.loadedSerum && !w.wash1) liq = 'rgba(250,204,21,0.48)';
+                    return `
+                      <div class="flex flex-col items-center gap-1.5">
+                        <div onclick="ifaAction('well', ${w.idx})" class="slide-well flex items-center justify-center">
+                          <div class="absolute inset-1 rounded-full transition-colors duration-300" style="background:${liq}"></div>
+                          <span class="relative z-10 font-mono text-xs font-black text-white drop-shadow">W${w.idx + 1}</span>
+                        </div>
+                        <span class="text-[9.5px] font-bold text-slate-200">${w.label.split(': ')[1]}</span>
+                      </div>`;
+                  }).join('')}
+                </div>
+                <div class="coverslip-overlay ${st.mounted ? 'mounted' : ''} flex items-center justify-center">
+                  <span class="px-2.5 py-0.5 rounded-full bg-slate-900/75 text-sky-200 text-[9px] font-bold">COVERSLIP SEALED</span>
+                </div>
+              </div>
+              <button onclick="switchWorkspaceSubView('instrument')" class="mt-4 px-5 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-emerald-300 font-bold text-xs shadow flex items-center gap-2">
+                <i class="fa-solid fa-microscope"></i> View Slide on Epifluorescence Scope
+              </button>
+            </div>
+
+            <!-- Serum Rack -->
+            <div class="col-span-12 md:col-span-3 bg-white/95 rounded-2xl border border-slate-300 p-3.5 space-y-2.5">
+              <div class="text-[10.5px] font-black uppercase tracking-wider text-slate-800 border-b border-slate-200 pb-1.5">Sera Rack (1:80)</div>
+              <div class="grid grid-cols-2 gap-2">
+                ${[
+                  { id: 'pos',  name: 'Pos Ctrl',  cap: 'bg-emerald-600' },
+                  { id: 'neg',  name: 'Neg Ctrl',  cap: 'bg-sky-600' },
+                  { id: 'unkA', name: 'Unknown A', cap: 'bg-amber-500' },
+                  { id: 'unkB', name: 'Unknown B', cap: 'bg-rose-600' }
+                ].map(s => `
+                  <button ${locked?'disabled':''} onclick="ifaAction('aspirate', '${s.id}')" class="tool-btn p-2.5 rounded-xl bg-slate-50 border border-slate-300 flex flex-col items-center gap-1.5">
+                    <div class="w-7 h-2.5 rounded-t ${s.cap}"></div>
+                    <div class="w-6 h-7 rounded-b-full bg-amber-200/80 border border-slate-400"></div>
+                    <span class="text-[10px] font-extrabold text-slate-800">${s.name}</span>
+                  </button>
+                `).join('')}
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    },
+    drawWellToCanvas(canvas, st, wellIdx, focusZ = 50, filterCube = 'fitc', uvOpen = true) {
+      if (!canvas) return;
+      const ctx = canvas.getContext('2d'), W = canvas.width, H = canvas.height;
+      const scale = W / 340;
+      const w = st.wells[wellIdx];
+      ctx.save();
+      ctx.clearRect(0, 0, W, H);
+      ctx.scale(scale, scale);
+
+      if (!uvOpen) {
+        ctx.fillStyle = '#020617'; ctx.fillRect(0, 0, 340, 340);
+        ctx.fillStyle = '#64748b'; ctx.font = 'bold 12px sans-serif'; ctx.textAlign = 'center';
+        ctx.fillText('UV SHUTTER CLOSED', 170, 170);
+        ctx.restore(); return;
+      }
+
+      const blur = Math.abs(focusZ - 50) * 0.16;
+      ctx.filter = blur > 0.4 ? `blur(${blur.toFixed(1)}px)` : 'none';
+
+      const cells = [[84,88],[190,78],[260,128],[88,198],[178,184],[252,235],[124,274],[224,274]];
+      if (filterCube === 'bright') {
+        ctx.fillStyle = '#cbd5e1'; ctx.fillRect(0, 0, 340, 340);
+        ctx.strokeStyle = '#475569'; ctx.lineWidth = 1.4;
+        cells.forEach(([x,y]) => {
+          ctx.beginPath(); ctx.ellipse(x,y,27,19,0.4,0,Math.PI*2); ctx.stroke();
+          ctx.beginPath(); ctx.arc(x,y,12,0,Math.PI*2); ctx.stroke();
+        });
+        ctx.restore(); return;
+      }
+
+      ctx.fillStyle = '#050b14'; ctx.fillRect(0, 0, 340, 340);
+      if (w.fitcAdded && !w.wash2) {
+        ctx.fillStyle = 'rgba(34, 197, 94, 0.36)';
+        ctx.fillRect(0, 0, 340, 340);
+      }
+
+      let pat = 'Negative';
+      if (w.loadedSerum) {
+        const src = st.wells.find(x => x.expected === w.loadedSerum);
+        pat = src ? src.truePat : 'Negative';
+      }
+      if (w.contaminated && pat === 'Negative') pat = 'Homogeneous';
+      if (!w.primaryInc || !w.fitcAdded) pat = 'Unstained';
+
+      const alpha = (w.bleach / 100) * (w.fitcInc ? 0.95 : 0.32);
+
+      cells.forEach(([cx, cy], idx) => {
+        ctx.fillStyle = w.fitcAdded ? 'rgba(153, 27, 27, 0.72)' : 'rgba(51, 65, 85, 0.35)';
+        ctx.beginPath(); ctx.ellipse(cx, cy, 30, 22, idx * 0.4, 0, Math.PI * 2); ctx.fill();
+
+        if (!w.fitcAdded || pat === 'Unstained' || pat === 'Negative') {
+          ctx.fillStyle = w.fitcAdded ? 'rgba(69, 10, 10, 0.88)' : 'rgba(30, 41, 59, 0.5)';
+          ctx.beginPath(); ctx.arc(cx, cy, 13.5, 0, Math.PI * 2); ctx.fill();
+        } else if (pat === 'Homogeneous') {
+          const g = ctx.createRadialGradient(cx-3, cy-3, 2, cx, cy, 14);
+          g.addColorStop(0, `rgba(187,247,208,${alpha})`);
+          g.addColorStop(0.65, `rgba(34,197,94,${alpha})`);
+          g.addColorStop(1, `rgba(21,128,61,${alpha})`);
+          ctx.fillStyle = g;
+          ctx.beginPath(); ctx.arc(cx, cy, 14, 0, Math.PI * 2); ctx.fill();
+        } else if (pat === 'Speckled') {
+          ctx.fillStyle = 'rgba(20, 83, 45, 0.42)';
+          ctx.beginPath(); ctx.arc(cx, cy, 14, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = `rgba(74, 222, 128, ${alpha})`;
+          [[-7,-5],[0,-8],[6,-5],[-8,1],[-2,0],[6,2],[-5,7],[1,8],[7,6],[-3,-3],[3,-2],[0,4]].forEach(([dx,dy]) => {
+            ctx.beginPath(); ctx.arc(cx+dx, cy+dy, 1.9, 0, Math.PI * 2); ctx.fill();
+          });
+        } else if (pat === 'Centromere') {
+          ctx.fillStyle = 'rgba(69, 10, 10, 0.78)';
+          ctx.beginPath(); ctx.arc(cx, cy, 14, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = `rgba(134, 239, 172, ${alpha})`;
+          [[-6,-4],[3,-7],[7,1],[-4,6],[4,5],[-1,-1]].forEach(([dx,dy]) => {
+            ctx.beginPath(); ctx.arc(cx+dx, cy+dy, 2.4, 0, Math.PI * 2); ctx.fill();
+          });
+        } else if (pat === 'Nucleolar') {
+          ctx.fillStyle = 'rgba(69, 10, 10, 0.84)';
+          ctx.beginPath(); ctx.arc(cx, cy, 14, 0, Math.PI * 2); ctx.fill();
+          ctx.fillStyle = `rgba(74, 222, 128, ${alpha})`;
+          ctx.beginPath(); ctx.arc(cx - 4.5, cy - 2, 4.3, 0, Math.PI * 2); ctx.fill();
+          ctx.beginPath(); ctx.arc(cx + 4.5, cy + 2.5, 3.6, 0, Math.PI * 2); ctx.fill();
+        }
+      });
+      ctx.restore();
+    },
+    renderInterpretationForm() {
+      const opts = STATIONS.ifa.patterns.map(p => `<option value="${p.id}">${p.label}</option>`).join('');
+      return `
+        <div>
+          <label class="block text-[10px] font-extrabold uppercase text-slate-600 mb-0.5">Run Control Validity (W1 & W2) *</label>
+          <select id="f-ifa-qc" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white font-semibold">
+            <option value="">-- Select QC Status --</option>
+            <option value="Valid">Valid (Pos Ctrl Reactive, Neg Ctrl Non-Reactive)</option>
+            <option value="Invalid">Invalid (Control Failure / High Background)</option>
+          </select>
+        </div>
+        <div>
+          <label class="block text-[10px] font-extrabold uppercase text-slate-600 mb-0.5">Unknown A (W3) ANA Pattern *</label>
+          <select id="f-ifa-a" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white font-semibold">
+            <option value="">-- Select Pattern --</option>${opts}
+          </select>
+        </div>
+        <div>
+          <label class="block text-[10px] font-extrabold uppercase text-slate-600 mb-0.5">Unknown B (W4) ANA Pattern *</label>
+          <select id="f-ifa-b" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white font-semibold">
+            <option value="">-- Select Pattern --</option>${opts}
+          </select>
+        </div>
+        <div>
+          <label class="block text-[10px] font-extrabold uppercase text-slate-600 mb-0.5">Primary Clinical Association (Unknown A) *</label>
+          <select id="f-ifa-assoc" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white font-semibold">
+            <option value="">-- Select Association --</option>
+            ${STATIONS.ifa.patterns.map(p => `<option value="${p.assoc}">${p.assoc}</option>`).join('')}
+          </select>
+        </div>
+      `;
+    },
+    collectInterpretation() {
+      const qc = document.getElementById('f-ifa-qc').value;
+      const a = document.getElementById('f-ifa-a').value;
+      const b = document.getElementById('f-ifa-b').value;
+      const assoc = document.getElementById('f-ifa-assoc').value;
+      if (!qc || !a || !b || !assoc) return { valid: false, message: 'Complete all four HEp-2 IFA interpretation fields.' };
+      return {
+        valid: true,
+        rawValues: { 'f-ifa-qc': qc, 'f-ifa-a': a, 'f-ifa-b': b, 'f-ifa-assoc': assoc },
+        summaryRows: [
+          ['Control Validity (W1 & W2)', qc],
+          ['Unknown A (W3) Pattern', a],
+          ['Unknown B (W4) Pattern', b],
+          ['Unknown A Clinical Association', assoc]
+        ]
+      };
+    },
+    captureMetricsAndSnapshot(st) {
+      const sheet = document.createElement('canvas');
+      sheet.width = 400; sheet.height = 110;
+      const sctx = sheet.getContext('2d');
+      sctx.fillStyle = '#0f172a'; sctx.fillRect(0, 0, 400, 110);
+      const tmp = document.createElement('canvas');
+      tmp.width = 90; tmp.height = 90;
+      st.wells.forEach((w, i) => {
+        STATIONS.ifa.drawWellToCanvas(tmp, st, i, 50, 'fitc', true);
+        const x = 8 + i * 98;
+        sctx.save();
+        sctx.beginPath(); sctx.arc(x + 42, 48, 39, 0, Math.PI * 2); sctx.clip();
+        sctx.drawImage(tmp, x + 3, 9, 78, 78);
+        sctx.restore();
+        sctx.strokeStyle = '#64748b'; sctx.lineWidth = 1.5;
+        sctx.beginPath(); sctx.arc(x + 42, 48, 39, 0, Math.PI * 2); sctx.stroke();
+        sctx.fillStyle = '#e2e8f0'; sctx.font = 'bold 9px sans-serif'; sctx.textAlign = 'center';
+        sctx.fillText(w.label, x + 42, 102);
+      });
+      return {
+        dataUrl: sheet.toDataURL('image/png'),
+        metrics: {
+          'Sera Dispensed (W1–W4)': st.wells.map(w => `W${w.idx+1}=${w.loadedSerum || 'None'}`).join(' | '),
+          '37°C Dark Incubations': `${st.incubations} run(s) (Primary: ${st.wells.filter(w=>w.primaryInc).length}/4, FITC: ${st.wells.filter(w=>w.fitcInc).length}/4)`,
+          'PBS Coplin Wash Cycles': `${st.washes} run(s) (Wash 1: ${st.wells.filter(w=>w.wash1).length}/4, Wash 2: ${st.wells.filter(w=>w.wash2).length}/4)`,
+          'FITC-AHG + Evans Blue Applied': `${st.wells.filter(w => w.fitcAdded).length} / 4 wells`,
+          'Buffered Glycerol / Coverslip': `${st.wells.filter(w => w.glycerol).length}/4 wells • Coverslip: ${st.mounted ? 'Mounted' : 'Not Mounted'}`,
+          'Tip Hygiene (Ejected / Reuse)': `${st.tipCount} ejected / ${st.tipReuseEvents} cross-source reuse event(s)`,
+          'Scope Wells Viewed / Focus': `${Object.keys(st.scopeViewedWells).length}/4 wells • ${st.filterCube.toUpperCase()} @ Z=${st.focusZ} µm`
+        }
+      };
+    }
+  };
+
+  function ifaAction(act, val) {
+    const rec = getActiveRecord();
+    if (rec.locked && !['scopeWell','filter','shutter','focus'].includes(act)) return;
+    const st = getActiveBench();
+    playClick(500);
+
+    if (act === 'tool') {
+      st.tool = val; st.fluid = null;
+      if (val !== 'pipette') { st.hasTip = false; st.tipSource = null; }
+      const names = { pipette: 'P50 Pipette', fitc: 'FITC-AHG + Evans Blue', glycerol: 'Buffered Glycerol', coverslip: '#1.5 Glass Coverslip' };
+      updateHandUI(names[val], true);
+      logEvent('ifa', 'Tool', `Equipped ${names[val]}.`);
+    } else if (act === 'mountTip') {
+      st.tool = 'pipette'; st.hasTip = true; st.tipSource = null; st.fluid = null;
+      updateHandUI('P50 (Sterile Tip)', true);
+      logEvent('ifa', 'Tip', 'Mounted sterile P50 pipette tip.');
+    } else if (act === 'ejectTip') {
+      if (st.hasTip) st.tipCount++;
+      st.hasTip = false; st.tipSource = null; st.fluid = null;
+      updateHandUI(st.tool === 'pipette' ? 'P50 (No Tip)' : 'Hands Free', st.tool === 'pipette');
+      logEvent('ifa', 'Tip', 'Ejected P50 pipette tip into biohazard bin.');
+    } else if (act === 'aspirate') {
+      if (st.tool !== 'pipette' || !st.hasTip) return showToast('Equip P50 Pipette and mount a sterile tip first.');
+      if (st.tipSource && st.tipSource !== val) {
+        st.tipReuseEvents++;
+        logEvent('ifa', 'Pipetting', `Aspirated ${val} using previously used tip (${st.tipSource}).`);
+      } else {
+        logEvent('ifa', 'Pipetting', `Aspirated 25 µL of ${val} serum.`);
+      }
+      st.fluid = { src: val, dirtyFrom: (st.tipSource && st.tipSource !== val) ? st.tipSource : null };
+      st.tipSource = val;
+      updateHandUI(`P50: ${val} (25 µL)`, true);
+    } else if (act === 'well') {
+      const w = st.wells[val];
+      if (st.tool === 'pipette' && st.fluid) {
+        w.loadedSerum = st.fluid.src;
+        if (st.fluid.dirtyFrom === 'pos' || st.fluid.dirtyFrom === 'unkA') w.contaminated = true;
+        logEvent('ifa', 'Slide', `Dispensed ${st.fluid.src} into ${w.label}.`);
+        st.fluid = null;
+        updateHandUI(`P50 (Used Tip: ${st.tipSource})`, true);
+      } else if (st.tool === 'fitc') {
+        w.fitcAdded = true;
+        logEvent('ifa', 'Reagent', `Applied FITC-AHG + Evans Blue to ${w.label}.`);
+      } else if (st.tool === 'glycerol') {
+        w.glycerol = true;
+        logEvent('ifa', 'Reagent', `Applied Buffered Glycerol to ${w.label}.`);
+      } else if (st.tool === 'coverslip') {
+        st.mounted = true; st.tool = null;
+        updateHandUI('Hands Free', false);
+        logEvent('ifa', 'Mounting', 'Mounted #1.5 optical glass coverslip.');
+      }
+    } else if (act === 'incubate') {
+      runBusyOverlay('HUMIDIFIED DARK CHAMBER', 'Incubating slide at 37.0°C (100% RH)...', 900, () => {
+        st.incubations++;
+        st.wells.forEach(w => {
+          if (w.loadedSerum && !w.fitcAdded) w.primaryInc = true;
+          if (w.fitcAdded) w.fitcInc = true;
+        });
+        logEvent('ifa', 'Incubation', `Completed 37°C humidified dark incubation (#${st.incubations}).`);
+        renderActiveStation();
+      });
+      return;
+    } else if (act === 'wash') {
+      runBusyOverlay('PBS COPLIN WASH JAR', 'Rinsing slide in pH 7.4 PBS bath...', 700, () => {
+        st.washes++;
+        st.wells.forEach(w => {
+          if (w.loadedSerum && !w.fitcAdded) w.wash1 = true;
+          if (w.fitcAdded) w.wash2 = true;
+        });
+        logEvent('ifa', 'Wash', `Completed PBS Coplin jar wash (#${st.washes}).`);
+        renderActiveStation();
+      });
+      return;
+    } else if (act === 'scopeWell') {
+      st.scopeWell = val; st.scopeViewedWells[val] = true;
+      logEvent('ifa', 'Microscopy', `Positioned XY stage on ${st.wells[val].label}.`);
+    } else if (act === 'filter') {
+      st.filterCube = val;
+      logEvent('ifa', 'Microscopy', `Selected ${val.toUpperCase()} filter cube.`);
+    } else if (act === 'shutter') {
+      st.uvOpen = !st.uvOpen;
+      logEvent('ifa', 'Microscopy', `Toggled UV shutter: ${st.uvOpen ? 'OPEN' : 'CLOSED'}.`);
+    } else if (act === 'focus') {
+      st.focusZ = parseInt(val, 10);
+      const r = document.getElementById('ifa-focus-readout');
+      if (r) r.innerText = `Z = ${st.focusZ} µm`;
+      STATIONS.ifa.drawWellToCanvas(document.getElementById('ifa-scope-canvas'), st, st.scopeWell, st.focusZ, st.filterCube, st.uvOpen);
+      return;
+    }
+    renderActiveStation();
+  }
+
+  setInterval(() => {
+    if (getActiveStationId() === 'ifa' && ExamApp.activeSubView === 'instrument') {
+      const st = ExamApp.benchState.ifa;
+      if (st && st.uvOpen && st.filterCube === 'fitc') {
+        const w = st.wells[st.scopeWell];
+        const decay = w.glycerol ? 0.25 : 3.4;
+        if (w.bleach > 20) {
+          w.bleach = Math.max(20, w.bleach - decay);
+          const lbl = document.getElementById('ifa-bleach-pct');
+          if (lbl) lbl.innerText = `${Math.round(w.bleach)}%`;
+          STATIONS.ifa.drawWellToCanvas(document.getElementById('ifa-scope-canvas'), st, st.scopeWell, st.focusZ, st.filterCube, st.uvOpen);
+        }
+      }
+    }
+  }, 1000);
+
+  /* --------------------------------------------------------------------------
+     BENCH 2 (5 PTS): RAPID POCT MEMBRANE CASSETTE PANEL (4-CASSETTE + SPARE)
+     -------------------------------------------------------------------------- */
+  STATIONS.poct = {
+    analytes: [
+      { idx: 0, num: 1, short: 'hCG',     name: 'hCG (Pregnancy Urine)',     matrix: 'Urine',       color: '#fde047', dot: 'bg-amber-400',  hookHint: 'suspected molar pregnancy with markedly elevated β-hCG' },
+      { idx: 1, num: 2, short: 'cTnI',    name: 'Cardiac Troponin I (AMI)',  matrix: 'Whole Blood', color: '#ef4444', dot: 'bg-rose-500',   hookHint: 'massive acute myocardial infarction with extreme troponin release' },
+      { idx: 2, num: 3, short: 'HBsAg',   name: 'Hepatitis B Surface Ag',    matrix: 'Serum',       color: '#fb923c', dot: 'bg-orange-400', hookHint: 'acute fulminant hepatitis with massive HBsAg viremia' },
+      { idx: 3, num: 4, short: 'Strep A', name: 'Strep. pyogenes (Group A)', matrix: 'Throat Swab', color: '#bae6fd', dot: 'bg-sky-400',    hookHint: 'severe exudative tonsillitis with heavy bacterial antigen load' }
+    ],
+    generateUnknown() {
+      const outcomes = ['Positive', 'Negative', 'Hook', 'Invalid'];
+      for (let i = outcomes.length - 1; i > 0; i--) {
+        const j = randInt(0, i);
+        [outcomes[i], outcomes[j]] = [outcomes[j], outcomes[i]];
+      }
+      const hookIdx = outcomes.indexOf('Hook');
+      const hookA = this.analytes[hookIdx];
+      const accession = makeAccession('POCT');
+      return {
+        accession,
+        vignette: `Rapid POCT Cassette Panel <strong>${accession}</strong> (4 patient specimens). <strong>Clinical Alert:</strong> Specimen <strong>#${hookA.num} (${hookA.name})</strong> comes from a patient with ${hookA.hookHint}. Run all 4 cassettes per SOP, troubleshoot if needed, and classify each result per Figure 10-4.`,
+        truth: {
+          s1: outcomes[0], s2: outcomes[1], s3: outcomes[2], s4: outcomes[3],
+          hookSpecimen: hookIdx + 1,
+          invalidSpecimen: outcomes.indexOf('Invalid') + 1
+        }
+      };
+    },
+    createFreshBench(truth) {
+      const map = [truth.s1, truth.s2, truth.s3, truth.s4];
+      return {
+        tool: null, hasTip: false, tipSource: null, fluid: null,
+        tipCount: 0, tipReuseEvents: 0, timerRuns: 0,
+        truthMap: map,
+        cassettes: this.analytes.map((a, i) => ({
+          idx: i, num: a.num, title: `#${a.num}: ${a.name}`,
+          loadedSpecIdx: null, drops: 0, buffer: 0, developed: false,
+          cAlpha: 0, tAlpha: 0, wetPct: 0
+        })),
+        spare: { used: false, specIdx: null, cAlpha: 0, tAlpha: 0 }
+      };
+    },
+    renderStage(container, st, rec) {
+      const locked = rec.locked;
+      const analytes = STATIONS.poct.analytes;
+      container.innerHTML = `
+        <div class="bench-surface p-4 flex-1 flex flex-col justify-between gap-4">
+          <!-- Top Simple Tool Bar -->
+          <div class="bg-white/95 rounded-2xl border border-slate-300 p-3 flex flex-wrap items-center justify-between gap-2">
+            <div class="flex flex-wrap items-center gap-2">
+              <button ${locked?'disabled':''} onclick="poctAction('tool','dropper')" class="tool-btn px-3 py-2 rounded-xl bg-white border border-slate-300 text-xs font-bold flex items-center gap-1.5 ${st.tool==='dropper'?'equipped':''}">
+                <i class="fa-solid fa-eye-dropper text-blue-700"></i> Transfer Dropper
+              </button>
+              <button ${locked?'disabled':''} onclick="poctAction('mountTip')" class="tool-btn px-3 py-2 rounded-xl bg-slate-800 text-white text-xs font-bold flex items-center gap-1.5">
+                <i class="fa-solid fa-grip text-sky-400"></i> Mount Fresh Tip
+              </button>
+              <button ${locked?'disabled':''} onclick="poctAction('ejectTip')" class="tool-btn px-3 py-2 rounded-xl bg-rose-50 text-rose-800 border border-rose-200 text-xs font-bold flex items-center gap-1.5">
+                <i class="fa-solid fa-trash-can"></i> Eject Tip (${st.tipCount})
+              </button>
+              <button ${locked?'disabled':''} onclick="poctAction('tool','buffer')" class="tool-btn px-3 py-2 rounded-xl bg-sky-50 border border-sky-300 text-sky-900 text-xs font-bold flex items-center gap-1.5 ${st.tool==='buffer'?'equipped':''}">
+                <i class="fa-solid fa-bottle-droplet text-sky-600"></i> Chase Buffer (2 Drops)
+              </button>
+            </div>
+
+            <button ${locked?'disabled':''} onclick="poctAction('timer')" class="tool-btn px-4 py-2 rounded-xl bg-slate-900 hover:bg-slate-800 text-amber-300 font-extrabold text-xs shadow flex items-center gap-2">
+              <i class="fa-solid fa-stopwatch"></i> Run 15-Min Timer
+            </button>
+          </div>
+
+          <!-- Center Stage: 4 Primary Cassettes + Spare 1:10 Cassette & Right Specimen Rack -->
+          <div class="grid grid-cols-12 gap-4 items-start my-auto">
+            <div class="col-span-12 xl:col-span-8 space-y-3">
+              <div class="grid grid-cols-1 sm:grid-cols-2 gap-3">
+                ${st.cassettes.map(c => {
+                  const loadedA = c.loadedSpecIdx !== null ? analytes[c.loadedSpecIdx] : null;
+                  return `
+                    <div class="poct-cassette p-3.5 flex items-center justify-between gap-3">
+                      <div class="w-28 shrink-0">
+                        <div class="text-[11px] font-black text-slate-900 leading-tight">${c.title}</div>
+                        <div class="text-[9.5px] font-mono text-slate-500 mt-1">
+                          ${loadedA ? `Spec: <strong>#${loadedA.num}</strong>` : 'Spec: None'}
+                        </div>
+                        <div class="text-[9.5px] font-mono text-slate-600">S:${c.drops}/3 • Buf:${c.buffer}/2</div>
+                      </div>
+
+                      <div class="flex-1 flex flex-col items-center">
+                        <div class="w-full flex justify-around text-[9.5px] font-black text-slate-500 mb-0.5">
+                          <span>C</span><span>T</span>
+                        </div>
+                        <div class="poct-window w-full h-11 flex items-center justify-around px-3">
+                          <div class="absolute inset-y-0 right-0 bg-rose-100/50 transition-all duration-500" style="width:${c.wetPct}%"></div>
+                          <div class="w-2.5 h-full bg-rose-600 relative z-10 transition-opacity duration-500" style="opacity:${c.cAlpha}"></div>
+                          <div class="w-2.5 h-full bg-rose-600 relative z-10 transition-opacity duration-500" style="opacity:${c.tAlpha}"></div>
+                        </div>
+                      </div>
+
+                      <div class="flex flex-col items-center shrink-0">
+                        <div onclick="poctAction('cassette', ${c.idx})" class="poct-well">
+                          <div class="w-6 h-6 rounded-full" style="background:${loadedA ? loadedA.color : 'transparent'}; opacity:0.85"></div>
+                        </div>
+                        <span class="text-[8.5px] font-black text-slate-500 mt-0.5">WELL (S)</span>
+                      </div>
+                    </div>
+                  `;
+                }).join('')}
+              </div>
+
+              <!-- Spare Cassette #5 (1:10 Dilution Retest Result) -->
+              <div class="poct-cassette p-3.5 border-dashed border-blue-400 flex flex-wrap items-center justify-between gap-3">
+                <div class="flex items-center gap-3">
+                  <span class="px-2 py-1 rounded-lg bg-blue-700 text-white font-mono text-[10px] font-black">SPARE #5</span>
+                  <div>
+                    <div class="text-xs font-black text-slate-900">1:10 Diluted Retest Cassette</div>
+                    <div class="text-[10px] font-mono text-slate-500">
+                      ${st.spare.used ? `Loaded: Specimen #${st.spare.specIdx + 1} (${analytes[st.spare.specIdx].short}) — Diluted 1:10` : 'Unused — Use 1:10 Dilution panel on the right if needed'}
+                    </div>
+                  </div>
+                </div>
+                <div class="w-44 flex flex-col items-center">
+                  <div class="w-full flex justify-around text-[9.5px] font-black text-slate-500 mb-0.5">
+                    <span>C</span><span>T</span>
+                  </div>
+                  <div class="poct-window w-full h-10 flex items-center justify-around px-3">
+                    <div class="absolute inset-y-0 right-0 bg-rose-100/50 transition-all duration-500" style="width:${st.spare.used ? 100 : 0}%"></div>
+                    <div class="w-2.5 h-full bg-rose-600 relative z-10 transition-opacity duration-500" style="opacity:${st.spare.cAlpha}"></div>
+                    <div class="w-2.5 h-full bg-rose-600 relative z-10 transition-opacity duration-500" style="opacity:${st.spare.tAlpha}"></div>
+                  </div>
+                </div>
+              </div>
+            </div>
+
+            <!-- Right Specimen Rack + Simple 1:10 Dilution Station -->
+            <div class="col-span-12 xl:col-span-4 space-y-3">
+              <div class="bg-white/95 rounded-2xl border border-slate-300 p-4 space-y-2.5">
+                <div class="text-[10.5px] font-black uppercase tracking-wider text-slate-800 border-b border-slate-200 pb-1.5">Patient Specimen Tubes (1–4)</div>
+                <div class="grid grid-cols-2 gap-2.5">
+                  ${analytes.map(a => `
+                    <button ${locked?'disabled':''} onclick="poctAction('aspirate', ${a.idx})" class="tool-btn p-3 rounded-xl bg-slate-50 border border-slate-300 text-left space-y-1">
+                      <div class="flex items-center gap-2">
+                        <span class="w-3 h-3 rounded-full ${a.dot} shrink-0"></span>
+                        <span class="text-xs font-black text-slate-900">#${a.num}: ${a.short}</span>
+                      </div>
+                      <div class="text-[10px] text-slate-500 pl-5">${a.matrix}</div>
+                    </button>
+                  `).join('')}
+                </div>
+              </div>
+
+              <div class="bg-amber-50/90 rounded-2xl border border-amber-300 p-4 space-y-2.5">
+                <div class="text-[10.5px] font-black uppercase tracking-wider text-amber-950"><i class="fa-solid fa-flask-vial mr-1.5 text-amber-600"></i>1:10 Dilution & Retest (Spare #5)</div>
+                <p class="text-[11px] text-amber-900 leading-snug">Select a specimen to dilute <strong>1:10 in saline</strong> and run on Spare Cassette #5 to check for High-Dose Hook Effect.</p>
+                <div class="flex items-center gap-2 pt-1">
+                  <select id="poct-dil-pick" ${locked?'disabled':''} class="flex-1 px-2.5 py-2 rounded-xl border border-amber-300 bg-white text-xs font-bold text-slate-800">
+                    <option value="">-- Pick Specimen --</option>
+                    ${analytes.map(a => `<option value="${a.idx}">#${a.num}: ${a.short}</option>`).join('')}
+                  </select>
+                  <button ${locked?'disabled':''} onclick="poctAction('diluteRetest')" class="tool-btn px-3.5 py-2 rounded-xl bg-amber-500 hover:bg-amber-600 text-slate-950 font-extrabold text-xs shrink-0 shadow-sm">
+                    Dilute 1:10 & Run
+                  </button>
+                </div>
+              </div>
+            </div>
+          </div>
+        </div>
+      `;
+    },
+    renderInterpretationForm() {
+      const opts = `
+        <option value="">-- Select Result --</option>
+        <option value="Positive">Positive (Valid C + T)</option>
+        <option value="Negative">Negative (Valid C Only)</option>
+        <option value="Positive — Hook Effect Resolved">Positive — Hook Effect Resolved (1:10 Dilution)</option>
+        <option value="Invalid">Invalid (No Control Line — Repeat Required)</option>
+      `;
+      return STATIONS.poct.analytes.map(a => `
+        <div>
+          <label class="block text-[10px] font-extrabold uppercase text-slate-600 mb-0.5">#${a.num}: ${a.name} *</label>
+          <select id="f-poct-${a.num}" class="w-full px-2.5 py-1.5 rounded-xl border border-slate-300 bg-white font-semibold text-xs">${opts}</select>
+        </div>
+      `).join('');
+    },
+    collectInterpretation() {
+      const vals = {};
+      const rows = [];
+      for (const a of STATIONS.poct.analytes) {
+        const v = document.getElementById(`f-poct-${a.num}`).value;
+        if (!v) return { valid: false, message: `Select a classification for Specimen #${a.num} (${a.short}).` };
+        vals[`f-poct-${a.num}`] = v;
+        rows.push([`Specimen #${a.num} (${a.name})`, v]);
+      }
+      return { valid: true, rawValues: vals, summaryRows: rows };
+    },
+    captureMetricsAndSnapshot(st) {
+      const analytes = STATIONS.poct.analytes;
+      const box = (label, sub, cA, tA) => `
+        <div style="display:inline-block;width:118px;border:1px solid #94a3b8;border-radius:8px;padding:6px;margin:3px;background:#f8fafc;text-align:center;">
+          <div style="font-weight:900;font-size:9.5px;color:#0f172a;">${label}</div>
+          <div style="font-size:8px;color:#64748b;margin-bottom:4px;">${sub}</div>
+          <div style="background:#ffffff;border:1px solid #cbd5e1;border-radius:4px;padding:4px 8px;display:flex;justify-content:space-around;align-items:center;">
+            <div><div style="font-size:7px;font-weight:800;color:#64748b;">C</div><div style="width:6px;height:18px;background:rgba(225,29,72,${cA});margin:0 auto;"></div></div>
+            <div><div style="font-size:7px;font-weight:800;color:#64748b;">T</div><div style="width:6px;height:18px;background:rgba(225,29,72,${tA});margin:0 auto;"></div></div>
+          </div>
+        </div>`;
+
+      let html = st.cassettes.map(c => box(`#${c.num}: ${analytes[c.idx].short}`, c.loadedSpecIdx!==null?`Spec #${c.loadedSpecIdx+1} (${c.drops}d/${c.buffer}b)`:'Not loaded', c.cAlpha, c.tAlpha)).join('');
+      if (st.spare.used) {
+        html += box(`Spare #5 (1:10)`, `Spec #${st.spare.specIdx+1} (${analytes[st.spare.specIdx].short})`, st.spare.cAlpha, st.spare.tAlpha);
+      }
+
+      return {
+        html: `<div style="text-align:center;">${html}</div>`,
+        metrics: {
+          'Cassettes Loaded (3 Drops + 2 Buffer)': `${st.cassettes.filter(c => c.drops >= 3 && c.buffer >= 2).length} / 4 complete`,
+          'Specimen-to-Cassette Matching': st.cassettes.map(c => `C#${c.num}←${c.loadedSpecIdx!==null?'S#'+(c.loadedSpecIdx+1):'Empty'}`).join(' | '),
+          '15-Min Capillary Timer Runs': st.timerRuns,
+          '1:10 Dilution Retest (Spare #5)': st.spare.used ? `Performed on Specimen #${st.spare.specIdx + 1} (${analytes[st.spare.specIdx].short})` : 'Not performed',
+          'Tip Hygiene (Ejected / Reuse)': `${st.tipCount} ejected / ${st.tipReuseEvents} cross-source reuse event(s)`
+        }
+      };
+    }
+  };
+
+  function poctAction(act, val) {
+    const rec = getActiveRecord();
+    if (rec.locked) return;
+    const st = getActiveBench();
+    const analytes = STATIONS.poct.analytes;
+    playClick(500);
+
+    if (act === 'tool') {
+      st.tool = val; st.fluid = null;
+      if (val !== 'dropper') { st.hasTip = false; st.tipSource = null; }
+      updateHandUI(val === 'dropper' ? 'Transfer Dropper' : 'Chase Buffer Bottle', true);
+      logEvent('poct', 'Tool', `Equipped ${val === 'dropper' ? 'Transfer Dropper' : 'Chase Buffer Bottle'}.`);
+    } else if (act === 'mountTip') {
+      st.tool = 'dropper'; st.hasTip = true; st.tipSource = null; st.fluid = null;
+      updateHandUI('Dropper (Sterile Tip)', true);
+      logEvent('poct', 'Tip', 'Mounted fresh sterile dropper tip.');
+    } else if (act === 'ejectTip') {
+      if (st.hasTip) st.tipCount++;
+      st.hasTip = false; st.tipSource = null; st.fluid = null;
+      updateHandUI(st.tool === 'dropper' ? 'Dropper (No Tip)' : 'Hands Free', st.tool === 'dropper');
+      logEvent('poct', 'Tip', 'Ejected dropper tip into biohazard bin.');
+    } else if (act === 'aspirate') {
+      if (st.tool !== 'dropper' || !st.hasTip) return showToast('Equip Transfer Dropper and mount a fresh tip first.');
+      const a = analytes[val];
+      if (st.tipSource !== null && st.tipSource !== val) {
+        st.tipReuseEvents++;
+        logEvent('poct', 'Pipetting', `Aspirated Specimen #${a.num} (${a.short}) with tip previously used on Specimen #${st.tipSource + 1}.`);
+      } else {
+        logEvent('poct', 'Pipetting', `Aspirated 3 drops of Specimen #${a.num} (${a.short}).`);
+      }
+      st.fluid = { specIdx: val, name: `#${a.num} ${a.short}` };
+      st.tipSource = val;
+      updateHandUI(`Dropper: #${a.num} ${a.short} (3 drops)`, true);
+    } else if (act === 'cassette') {
+      const c = st.cassettes[val];
+      if (st.tool === 'dropper' && st.fluid) {
+        c.loadedSpecIdx = st.fluid.specIdx;
+        c.drops = 3;
+        logEvent('poct', 'Sample', `Dispensed 3 drops of Specimen #${st.fluid.specIdx + 1} into Cassette #${c.num} Well (S).`);
+        st.fluid = null;
+        updateHandUI(`Dropper (Used Tip: #${st.tipSource + 1})`, true);
+      } else if (st.tool === 'buffer') {
+        c.buffer = 2;
+        if (c.drops > 0) c.wetPct = 35;
+        logEvent('poct', 'Reagent', `Added 2 drops Chase Buffer to Cassette #${c.num} Well (S).`);
+      }
+    } else if (act === 'timer') {
+      runBusyOverlay('15-MINUTE CAPILLARY TIMER', 'Developing lateral flow nitrocellulose strips...', 950, () => {
+        st.timerRuns++;
+        st.cassettes.forEach(c => {
+          if (c.drops >= 3 && c.buffer >= 2 && c.loadedSpecIdx !== null) {
+            c.developed = true;
+            c.wetPct = 100;
+            const out = st.truthMap[c.loadedSpecIdx];
+            if (out === 'Positive')      { c.cAlpha = 0.92; c.tAlpha = 0.85; }
+            else if (out === 'Negative') { c.cAlpha = 0.92; c.tAlpha = 0.00; }
+            else if (out === 'Hook')     { c.cAlpha = 0.90; c.tAlpha = 0.05; }
+            else if (out === 'Invalid')  { c.cAlpha = 0.00; c.tAlpha = 0.45; }
+          }
+        });
+        logEvent('poct', 'Timer', `Ran 15-minute capillary migration timer (Run #${st.timerRuns}).`);
+        renderActiveStation();
+      });
+      return;
+    } else if (act === 'diluteRetest') {
+      const pickVal = document.getElementById('poct-dil-pick').value;
+      if (pickVal === '') return showToast('Select a specimen (#1–#4) to dilute 1:10 and retest.');
+      const specIdx = parseInt(pickVal, 10);
+      const a = analytes[specIdx];
+      runBusyOverlay('1:10 DILUTION & SPARE CASSETTE #5', `Diluting Specimen #${a.num} (${a.short}) 1:10 in saline and running capillary flow...`, 950, () => {
+        const out = st.truthMap[specIdx];
+        st.spare.used = true;
+        st.spare.specIdx = specIdx;
+        if (out === 'Hook')          { st.spare.cAlpha = 0.92; st.spare.tAlpha = 0.88; }
+        else if (out === 'Positive') { st.spare.cAlpha = 0.92; st.spare.tAlpha = 0.55; }
+        else if (out === 'Negative') { st.spare.cAlpha = 0.92; st.spare.tAlpha = 0.00; }
+        else if (out === 'Invalid')  { st.spare.cAlpha = 0.92; st.spare.tAlpha = 0.00; }
+        logEvent('poct', 'Troubleshooting', `Prepared 1:10 dilution of Specimen #${a.num} (${a.short}) and ran on Spare Cassette #5.`);
+        renderActiveStation();
+      });
+      return;
+    }
+    renderActiveStation();
+  }
+
+  /* ==========================================================================
+     6. UNSCORED OFFICIAL LIMS PDF REPORT BUILDER
+     ========================================================================== */
+  function generateFinalPDFReport() {
+    const startStr = ExamApp.examStartTime.toLocaleString('en-GB');
+    const endStr = (ExamApp.examEndTime || new Date()).toLocaleString('en-GB');
+    const totalSec = Math.round(((ExamApp.examEndTime || new Date()) - ExamApp.examStartTime) / 1000);
+    const totalDur = `${Math.floor(totalSec / 60)}m ${totalSec % 60}s`;
+
+    const benchSections = ExamApp.stationIds.map((stId, idx) => {
+      const meta = BENCH_META[idx];
+      const rec = ExamApp.records[stId];
+      const m = Math.floor(rec.durationSec / 60), s = rec.durationSec % 60;
+
+      const metricRows = Object.entries(rec.metrics).map(([k, v]) => `
+        <tr>
+          <td class="border border-slate-300 px-2.5 py-1 font-bold bg-slate-50 w-2/5">${k}</td>
+          <td class="border border-slate-300 px-2.5 py-1 font-mono text-[10.5px]">${v}</td>
+        </tr>`).join('');
+
+      const subRows = (rec.submission?.summaryRows || []).map(([k, v]) => `
+        <tr>
+          <td class="border border-slate-300 px-2.5 py-1 font-bold bg-blue-50/50 w-2/5">${k}</td>
+          <td class="border border-slate-300 px-2.5 py-1 font-semibold">${v}</td>
+        </tr>`).join('');
+
+      const logRows = rec.actionLog.slice(0, 55).map(e => `
+        <tr>
+          <td class="border border-slate-200 px-2 py-0.5 font-mono text-[9.5px] text-slate-500">${e.seq}</td>
+          <td class="border border-slate-200 px-2 py-0.5 font-mono text-[9.5px]">${e.time}</td>
+          <td class="border border-slate-200 px-2 py-0.5 font-bold text-[9.5px]">${e.category}</td>
+          <td class="border border-slate-200 px-2 py-0.5 text-[9.5px]">${e.detail}</td>
+        </tr>`).join('');
+
+      return `
+        <div class="${idx > 0 ? 'print-page-break' : ''} space-y-3 mt-4">
+          <div class="bg-slate-900 text-white px-4 py-2.5 rounded-lg flex items-center justify-between">
+            <div>
+              <div class="text-[9px] font-mono uppercase tracking-widest text-blue-300">Bench ${idx + 1} of 2 • Weight: 5 Points • CLOs: ${meta.clos.join(', ')}</div>
+              <div class="text-sm font-black">${meta.name}</div>
+            </div>
+            <div class="text-right font-mono text-[10px]">
+              <div>Accession: <strong>${rec.accession}</strong></div>
+              <div>Duration: ${m}m ${s}s • Resets: ${rec.resets} • SOP Views: ${rec.sopOpens}</div>
+            </div>
+          </div>
+
+          <div class="p-2.5 rounded-lg border border-slate-300 bg-slate-50 text-[10.5px] leading-snug">
+            <strong>Assigned Specimen Brief:</strong> ${rec.vignette}
+          </div>
+
+          <div class="grid grid-cols-12 gap-3 print-avoid-break">
+            <div class="col-span-7">
+              <div class="text-[10px] font-black uppercase text-slate-700 mb-1">1. Objective Bench Telemetry</div>
+              <table class="w-full border-collapse text-[10.5px]">${metricRows}</table>
+            </div>
+            <div class="col-span-5 flex flex-col justify-between border border-slate-300 rounded-lg p-2.5 bg-white">
+              <div class="text-[10px] font-black uppercase text-slate-700 mb-1 text-center">Visual Assay Snapshot</div>
+              <div class="flex items-center justify-center my-auto">
+                ${rec.snapshotDataUrl ? `<img src="${rec.snapshotDataUrl}" class="max-w-full rounded border border-slate-300">` : rec.snapshotHtml}
+              </div>
+              <div class="text-[9px] text-center text-slate-500 mt-1">Captured upon bench finalization</div>
+            </div>
+          </div>
+
+          <div class="print-avoid-break">
+            <div class="text-[10px] font-black uppercase text-slate-700 mb-1">2. Candidate Submitted Interpretation</div>
+            <table class="w-full border-collapse text-[10.5px]">${subRows}</table>
+            ${rec.submission?.notes ? `<div class="mt-1.5 p-2 rounded border border-slate-300 bg-slate-50 text-[10.5px]"><strong>Technologist Notes:</strong> ${rec.submission.notes}</div>` : ''}
+          </div>
+
+          <div>
+            <div class="text-[10px] font-black uppercase text-slate-700 mb-1">3. Chronological LIMS Activity Log (${rec.actionLog.length} Events)</div>
+            <table class="w-full border-collapse">
+              <thead class="bg-slate-100 text-[9.5px]">
+                <tr>
+                  <th class="border border-slate-300 px-2 py-1 text-left w-8">#</th>
+                  <th class="border border-slate-300 px-2 py-1 text-left w-16">Time</th>
+                  <th class="border border-slate-300 px-2 py-1 text-left w-24">Category</th>
+                  <th class="border border-slate-300 px-2 py-1 text-left">Recorded Bench Event</th>
+                </tr>
+              </thead>
+              <tbody>${logRows}</tbody>
+            </table>
+          </div>
+
+          <div class="p-2 rounded bg-slate-100 border border-slate-300 font-mono text-[8.5px] text-slate-600 break-all">
+            <strong>Instructor Verification Token:</strong> ${rec.instructorKey}
+          </div>
+        </div>
+      `;
+    }).join('');
+
+    document.getElementById('print-report').innerHTML = `
+      <div class="border-b-4 border-blue-800 pb-3 mb-3 flex items-center justify-between">
+        <div>
+          <div class="text-[10px] font-mono font-bold uppercase text-blue-800">Mohammad Al-Mana College for Medical Sciences (MACHS)</div>
+          <h1 class="text-lg font-black text-slate-900">MDLB 422: Final Practical Examination — LIMS Audit Dossier</h1>
+          <div class="text-[10.5px] text-slate-600">Clinical Rotation in Immunology & Serology • Course Director: Dr. Hassan Al Fadhel, PhD</div>
+        </div>
+        <div class="text-right font-mono text-[10px] bg-slate-100 px-3 py-1.5 rounded border border-slate-300">
+          <div><strong>UNSCORED RECORD</strong></div>
+          <div>Session: ${ExamApp.sessionId}</div>
+        </div>
+      </div>
+
+      <table class="w-full border-collapse text-[11px] mb-3">
+        <tr>
+          <td class="border border-slate-300 px-2.5 py-1.5 bg-slate-50 font-bold">Candidate Name</td>
+          <td class="border border-slate-300 px-2.5 py-1.5 font-black">${ExamApp.student.name}</td>
+          <td class="border border-slate-300 px-2.5 py-1.5 bg-slate-50 font-bold">Student ID</td>
+          <td class="border border-slate-300 px-2.5 py-1.5 font-mono font-bold">${ExamApp.student.id}</td>
+        </tr>
+        <tr>
+          <td class="border border-slate-300 px-2.5 py-1.5 bg-slate-50 font-bold">Section / Group</td>
+          <td class="border border-slate-300 px-2.5 py-1.5">${ExamApp.student.section}</td>
+          <td class="border border-slate-300 px-2.5 py-1.5 bg-slate-50 font-bold">Exam Window / Duration</td>
+          <td class="border border-slate-300 px-2.5 py-1.5 font-mono text-[10px]">${startStr} → ${endStr} (${totalDur})</td>
+        </tr>
+      </table>
+
+      ${benchSections}
+
+      <div class="mt-5 pt-3 border-t border-slate-300 flex items-center justify-between text-[9.5px] text-slate-500">
+        <span>Integrity Pledge Accepted (CLO 3.1) • Submit this PDF to the MDLB 422 LMS Practical Portal.</span>
+        <span>Instructor Evaluation: Bench 1 (___ / 5) + Bench 2 (___ / 5) = ___ / 10</span>
+      </div>
+    `;
+
+    setTimeout(() => window.print(), 180);
+  }
+  </script>
+</body>
+</html>
